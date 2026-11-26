@@ -19,7 +19,11 @@
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"NovJ Digital","alternateName":"JhemisonTech","slogan":"Seu negócio na vitrine da internet, sem complicação.","url":"https://novj.web.app/","image":"https://novj.web.app/img/jhemison.jpg","telephone":"+55 73 98804-5634","email":"novj@outlook.com.br","founder":{"@type":"Person","name":"Jhemison"},"address":{"@type":"PostalAddress","addressLocality":"Itamaraju","addressRegion":"BA","addressCountry":"BR"},"areaServed":"Brasil","description":"Sites profissionais, lojas virtuais, sistemas sob medida, agendamento online, agentes de IA e automações para pequenos negócios.","sameAs":["https://instagram.com/novj.jhemison"]}
   </script>
   <link rel="icon" type="image/png" href="img/logo-luz.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
   <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/noite.css">
 </head>
 <body>
   <span class="mancha m1" aria-hidden="true"></span>
@@ -43,13 +47,32 @@
   </header>
 
   <main>
-    <section id="topo" class="topo">
+    <section id="topo" class="topo topo-novo">
+      <div class="topo-texto">
       <h1>Seu negócio na <span class="brilho">vitrine da internet,</span> sem complicação.</h1>
       <p class="para-quem">Sites profissionais, lojas virtuais, sistemas sob medida e automações para ajudar pequenos negócios a vender mais, organizar a rotina e atender melhor seus clientes.</p>
       <p class="sub">Você explica como funciona o seu negócio. A NovJ Digital ajuda a transformar essa rotina em uma solução digital simples e funcional.</p>
       <!-- gerar:topo-cta --><a id="zap-topo" class="btn" href="https://wa.me/5573988045634?text=Ol%C3%A1%2C%20Jhemison!%20Vim%20pelo%20site%20da%20NovJ%20Digital%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
    <a id="ver-solucoes" class="btn-secundario" href="#servicos">Ver soluções</a>
 <!-- /gerar:topo-cta -->
+        <ul class="numeros-topo" aria-label="Em números">
+          <li><strong data-contar="6">6</strong><span>projetos funcionando</span></li>
+          <li><strong data-contar="100">100</strong><span>% sob medida</span></li>
+          <li><strong data-contar="0">0</strong><span>complicação para você</span></li>
+        </ul>
+      </div>
+      <div class="obra" data-fase="no-ar" aria-hidden="true">
+        <ol class="etapas"><li data-etapa="rascunho"><b>1</b>Conversa</li><li data-etapa="montando"><b>2</b>Montagem</li><li data-etapa="no-ar"><b>3</b>No ar</li></ol>
+        <div class="janela">
+          <div class="janela-barra"><i></i><i></i><i></i><span class="endereco">clinicaserena.com.br</span></div>
+          <div class="janela-corpo">
+            <div class="b b-menu"><span class="b-logo"></span><span class="b-links"><i></i><i></i><i></i></span></div>
+            <div class="b b-hero"><span class="b-tit">Clínica Serena</span><span class="b-txt"></span><span class="b-txt curto"></span><span class="b-btn">Agendar consulta</span></div>
+            <div class="b-cards"><span class="b b-card"></span><span class="b b-card"></span><span class="b b-card"></span></div>
+          </div>
+        </div>
+        <div class="selo-no-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Site no ar</div>
+      </div>
     </section>
 
     <section id="dores" class="secao">
@@ -459,5 +482,9 @@
 
   <script type="module" src="js/pagina.js"></script>
   <script type="module" src="js/movimento.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/vitrine.js" defer></script>
 </body>
 </html>

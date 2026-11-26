@@ -1,0 +1,157 @@
+/* Visual "Noite e céu": topo com o site se montando, faixas azul-noite e detalhes animados (por cima do estilo.css) */
+:root { --titulo: 'Bricolage Grotesque', system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--titulo); letter-spacing: -.015em; }
+
+.topo-novo { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 960px) { .topo-novo { grid-template-columns: 1.05fr .95fr; } }
+.topo-novo h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); line-height: 1.04; font-weight: 800; }
+
+.numeros-topo { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; max-width: 520px; }
+.numeros-topo li { background: rgba(255, 255, 255, .75); border: 1px solid var(--azul-borda); border-radius: 16px; padding: 10px 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 22px rgba(16, 24, 40, .06); backdrop-filter: blur(6px); }
+.numeros-topo strong { font: 800 1.6rem/1 var(--titulo); color: var(--azul-escuro); font-variant-numeric: tabular-nums; }
+.numeros-topo span { display: block; font-size: .8rem; color: var(--texto-suave); font-weight: 600; }
+
+/* ---- Obra: um site se montando sozinho (desenhado em HTML, sem prints) ---- */
+.obra { --tema: #0e7490; --tema-claro: #e6f4f7; --sombra: 0 2px 4px rgba(16, 24, 40, .05), 0 28px 60px rgba(15, 27, 45, .16);
+  position: relative; width: min(520px, 100%); margin: 0 auto; padding: 8px 0 30px; }
+.etapas { list-style: none; display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.etapas li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; font-weight: 700; font-size: .85rem;
+  color: var(--texto-suave); background: #fff; border: 1px solid var(--azul-borda); transition: background .35s, color .35s, border-color .35s; }
+.etapas b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: .75rem; background: var(--azul-fundo); color: var(--azul-escuro); transition: inherit; }
+.obra[data-fase="rascunho"] [data-etapa="rascunho"], .obra[data-fase="montando"] [data-etapa="montando"], .obra[data-fase="no-ar"] [data-etapa="no-ar"] {
+  background: var(--azul-escuro); color: #fff; border-color: var(--azul-escuro); }
+.obra[data-fase="rascunho"] [data-etapa="rascunho"] b, .obra[data-fase="montando"] [data-etapa="montando"] b, .obra[data-fase="no-ar"] [data-etapa="no-ar"] b { background: #fff; }
+
+.janela { background: #fff; border: 1px solid var(--azul-borda); border-radius: 18px; overflow: hidden; box-shadow: var(--sombra); }
+.janela-barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f4f8fc; border-bottom: 1px solid #e6eef7; }
+.janela-barra i { width: 10px; height: 10px; border-radius: 50%; background: #d3deea; }
+.endereco { margin-left: 10px; flex: 1; font-size: .78rem; color: var(--texto-suave); background: #fff; border: 1px solid #e6eef7; border-radius: 999px; padding: 3px 12px; }
+.janela-corpo { padding: 16px; display: grid; gap: 14px; }
+
+/* Blocos: tracejados no rascunho, cheios quando montados */
+.b { border-radius: 12px; transition: background-color .5s ease, border-color .5s ease, opacity .5s ease, transform .5s cubic-bezier(.2, .9, .3, 1.3); }
+.b-menu { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 12px; }
+.b-logo { width: 74px; height: 12px; border-radius: 6px; background: var(--tema); transition: background-color .5s; }
+.b-links { display: flex; gap: 8px; } .b-links i { width: 34px; height: 8px; border-radius: 4px; background: #dbe5f0; }
+.b-hero { display: grid; gap: 9px; justify-items: start; padding: 22px 20px; background: var(--tema-claro); }
+.b-tit { font: 800 1.45rem/1.1 var(--titulo); color: var(--tema); transition: color .5s, opacity .4s; }
+.b-txt { width: 82%; height: 9px; border-radius: 5px; background: rgba(15, 27, 45, .13); } .b-txt.curto { width: 56%; }
+.b-btn { margin-top: 6px; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .8rem; color: #fff; background: var(--tema); transition: background-color .5s, opacity .4s; }
+.b-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.b-card { height: 74px; background: #f4f8fc; border: 1px solid #e6eef7; }
+
+.obra[data-fase="rascunho"] .b { background: transparent; border: 1.5px dashed #b9cde3; transform: scale(.98); }
+.obra[data-fase="rascunho"] .b-logo, .obra[data-fase="rascunho"] .b-links i, .obra[data-fase="rascunho"] .b-txt { background: #e3ebf4; }
+.obra[data-fase="rascunho"] .b-tit, .obra[data-fase="rascunho"] .b-btn { opacity: 0; }
+
+.selo-no-ar { position: absolute; right: -14px; bottom: 6px; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  font-weight: 700; font-size: .9rem; background: #0f1b2d; color: #fff; box-shadow: 0 14px 30px rgba(15, 27, 45, .25);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.2, .9, .3, 1.4); }
+.selo-no-ar svg { width: 18px; height: 18px; color: #4ade80; }
+.obra:not([data-fase="no-ar"]) .selo-no-ar { opacity: 0; transform: translateY(10px) scale(.9); }
+@media (max-width: 560px) { .selo-no-ar { right: 6px; } .b-cards .b-card:nth-child(3) { display: none; } .b-cards { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .obra * { transition: none !important; } }
+/* Na montagem, os blocos se preenchem um depois do outro */
+.obra[data-fase="montando"] .b-hero, .obra[data-fase="montando"] .b-hero > * { transition-delay: .25s; }
+.obra[data-fase="montando"] .b-card:nth-child(1) { transition-delay: .5s; }
+.obra[data-fase="montando"] .b-card:nth-child(2) { transition-delay: .65s; }
+.obra[data-fase="montando"] .b-card:nth-child(3) { transition-delay: .8s; }
+
+:root {
+  --noite: #0b1524; --noite-2: #12233b; --ceu: #eef5fd; --faixa: #ffffff;
+  --sobre-noite: #f3f8fe; --sobre-noite-suave: #b4c9e2; --azul-luz: #7cc4ff;
+}
+body { background: var(--ceu); }
+/* Faixas de ponta a ponta sem mexer no HTML: a sombra enorme pinta as laterais e o clip-path corta em cima/embaixo */
+.cabecalho, .topo, .secao, .rodape { --cor-faixa: transparent; box-shadow: 0 0 0 100vmax var(--cor-faixa); clip-path: inset(0 -100vmax); }
+
+/* ---- Topo em azul-noite, com uma luz azul atrás ---- */
+.cabecalho, .topo { --cor-faixa: var(--noite); background: var(--noite); }
+.topo { padding-bottom: 72px; position: relative; isolation: isolate; }
+.topo::before { content: ''; position: absolute; z-index: -1; width: 620px; height: 620px; right: -120px; top: -160px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(47, 143, 230, .38), rgba(47, 143, 230, 0)); pointer-events: none; }
+.topo::after { content: ''; position: absolute; z-index: -1; width: 520px; height: 420px; left: -200px; bottom: -160px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(56, 163, 245, .18), rgba(56, 163, 245, 0)); pointer-events: none; }
+.topo h1, .cabecalho .nome1 { color: #fff; }
+.cabecalho .nome2 { color: var(--azul-luz); }
+.cabecalho nav a, .link-painel { color: var(--sobre-noite-suave); }
+.cabecalho nav a:hover, .link-painel:hover { color: #fff; }
+.topo .brilho { background: none; color: var(--azul-luz); -webkit-text-fill-color: currentColor; animation: none; }
+.topo .sub, .topo .para-quem, .topo p { color: var(--sobre-noite-suave); }
+.topo .btn { background: linear-gradient(90deg, #2f8fe6, #38a3f5); color: #fff; }
+.topo .btn-secundario { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
+.topo .btn-secundario:hover { background: rgba(255, 255, 255, .08); }
+.numeros-topo li { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); box-shadow: none; backdrop-filter: none; }
+.numeros-topo strong { color: #fff; }
+.numeros-topo span { color: var(--sobre-noite-suave); }
+/* Cena do topo: os cartões brancos saltam do fundo escuro; sombra mais funda */
+.cena, .obra { --sombra: 0 30px 70px rgba(0, 0, 0, .45); --sombra-alta: 0 24px 50px rgba(0, 0, 0, .45); }
+.cartao-agenda, .janela, .aviso { border-color: transparent; }
+.link-negocio { background: #1b3152; }
+.etapas li { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: var(--sobre-noite-suave); }
+.etapas b { background: rgba(255, 255, 255, .12); color: #fff; }
+.obra[data-fase="rascunho"] [data-etapa="rascunho"], .obra[data-fase="montando"] [data-etapa="montando"], .obra[data-fase="no-ar"] [data-etapa="no-ar"] {
+  background: #2f8fe6; border-color: #2f8fe6; }
+.selo-no-ar { background: #fff; color: var(--noite); }
+.selo-no-ar svg { color: #16a34a; }
+
+/* ---- Meio da página: céu claro com faixas brancas alternadas ---- */
+.secao { padding-top: 72px; padding-bottom: 72px; margin-top: 0; margin-bottom: 0; }
+.secao:nth-of-type(odd) { --cor-faixa: var(--faixa); background: var(--faixa); }
+.secao h2 { color: var(--texto); }
+.secao:nth-of-type(even) .vantagens li, .secao:nth-of-type(even) .cartao, .secao:nth-of-type(even) [class*="card"] { background: #fff; }
+
+/* ---- Fechamento em azul-noite ---- */
+.secao.final, .secao.contato { --cor-faixa: var(--noite); background: var(--noite); color: var(--sobre-noite); }
+.secao.final h2, .secao.contato h2 { color: #fff; }
+.secao.final p, .secao.contato p, .secao.final .sub, .secao.contato .sub { color: var(--sobre-noite-suave); }
+.secao.final a:not(.btn), .secao.contato a:not(.btn) { color: var(--azul-luz); }
+.rodape { --cor-faixa: #08101c; background: #08101c; color: var(--sobre-noite-suave); padding-top: 28px; padding-bottom: 28px; }
+.rodape a { color: var(--sobre-noite-suave); }
+.rodape a:hover { color: #fff; }
+
+/* As manchas de aquarela ficam mais discretas sobre o céu */
+.mancha { opacity: .45; }
+.obra[data-fase="rascunho"] [data-etapa="rascunho"] b, .obra[data-fase="montando"] [data-etapa="montando"] b, .obra[data-fase="no-ar"] [data-etapa="no-ar"] b { color: #0b5cad; }
+
+/* ===== Detalhes extras da variante "Noite e céu" (alt.html) ===== */
+
+/* ---- Projetos: faixa azul-noite ---- */
+#projetos { --cor-faixa: var(--noite); background: var(--noite); }
+#projetos h2 { color: #fff; }
+#projetos > .sub { color: var(--sobre-noite-suave); }
+#projetos .projeto { border-color: transparent; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); position: relative; }
+/* Luz que segue o mouse por cima do card (--mx/--my vêm do alt.js) */
+#projetos .projeto::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 163, 245, .16), transparent 60%); }
+#projetos .projeto:hover::after { opacity: 1; }
+#projetos .print { overflow: hidden; }
+
+/* Trilho (só no computador, ligado pelo alt.js): os projetos lado a lado, andando conforme a rolagem */
+.projetos.trilho { display: flex; gap: 28px; width: max-content; will-change: transform; }
+.projetos.trilho .projeto { width: min(460px, 36vw); flex: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .5s, box-shadow .3s; }
+.com-movimento .projetos.trilho .projeto.visivel:not(.em-foco) { opacity: .5; transform: scale(.94); }
+.projetos.trilho .print img { transform: scale(1.12); }
+.trilho-rodape { display: flex; align-items: center; gap: 16px; margin: 4px 0 22px; color: var(--sobre-noite-suave); font: 700 .9rem/1 var(--titulo); }
+.trilho-contador { font-variant-numeric: tabular-nums; min-width: 64px; }
+.trilho-contador b { color: #fff; font-size: 1.4rem; }
+.trilho-barra { flex: 1; max-width: 360px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.trilho-barra i { display: block; height: 100%; background: linear-gradient(90deg, #2f8fe6, #7cc4ff); transform-origin: 0 50%; transform: scaleX(0); }
+.trilho-dica { margin-left: auto; font-weight: 600; font-family: var(--fonte); font-size: .85rem; }
+
+/* ---- Títulos que entram palavra por palavra ---- */
+.palavra { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.palavra > span { display: inline-block; }
+
+/* ---- Como funciona: linha que se desenha ligando os números ---- */
+.passos { position: relative; }
+.passos .linha-passos { position: absolute; left: 20px; right: 20px; top: 20px; height: 2px; background: var(--azul-borda); pointer-events: none; z-index: 0; }
+.passos .linha-passos i { display: block; height: 100%; background: var(--azul); transform-origin: 0 50%; transform: scaleX(var(--progresso, 1)); }
+.passos li { position: relative; z-index: 1; }
+@media (max-width: 899px) { .passos .linha-passos { display: none; } }
+
+.topo-novo.com-gsap > * { animation: none; }
+
+/* Celular: menu em pílulas escuras sobre o azul-noite */
+@media (max-width: 600px) { .cabecalho nav a { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); } }
