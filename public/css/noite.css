@@ -79,7 +79,7 @@ body { background: var(--ceu); }
 .cabecalho nav a:hover, .link-painel:hover { color: #fff; }
 .topo .brilho { background: none; color: var(--azul-luz); -webkit-text-fill-color: currentColor; animation: none; }
 .topo .sub, .topo .para-quem, .topo p { color: var(--sobre-noite-suave); }
-.topo .btn { background: linear-gradient(90deg, #2f8fe6, #38a3f5); color: #fff; }
+.topo .btn { background: linear-gradient(90deg, #0b5cad, #1d78cf); color: #fff; }
 .topo .btn-secundario { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
 .topo .btn-secundario:hover { background: rgba(255, 255, 255, .08); }
 .numeros-topo li { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); box-shadow: none; backdrop-filter: none; }
