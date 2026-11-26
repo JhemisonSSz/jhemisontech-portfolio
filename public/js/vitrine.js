@@ -43,19 +43,12 @@
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; clearTimeout(timer); if (visivel) timer = setTimeout(proximo, 900); }).observe(obra);
 })();
 
-// Detalhes extras com GSAP + ScrollTrigger + Lenis
+// Detalhes extras com GSAP + ScrollTrigger (rolagem nativa do navegador)
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const computador = matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
 
-  // Rolagem suave no computador
-  if (computador && window.Lenis) {
-    const lenis = new Lenis({ duration: 1.1 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
 
   // ---- Projetos andando de lado (computador) ----
   const secao = document.querySelector('#projetos');

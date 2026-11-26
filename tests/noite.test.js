@@ -24,7 +24,9 @@ test("estilos e scripts ligados, com versões fixas", () => {
   assert.match(html, /<link rel="stylesheet" href="css\/noite\.css">/);
   assert.match(html, /gsap\/3\.12\.5\/gsap\.min\.js/);
   assert.match(html, /gsap\/3\.12\.5\/ScrollTrigger\.min\.js/);
-  assert.match(html, /lenis@1\.1\.13/);
+  // Rolagem nativa: a suave (Lenis) travava a roda do mouse no topo; faixas sem a sombra gigante
+  assert.ok(!/lenis/i.test(html));
+  assert.ok(!/100vmax var\(--cor-faixa\)/.test(ler("css/noite.css")));
   assert.match(html, /<script src="js\/vitrine\.js" defer><\/script>/);
   assert.ok(existsSync(url("css/noite.css")));
 });

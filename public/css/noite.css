@@ -64,7 +64,8 @@ h1, h2, h3 { font-family: var(--titulo); letter-spacing: -.015em; }
 }
 body { background: var(--ceu); }
 /* Faixas de ponta a ponta sem mexer no HTML: a sombra enorme pinta as laterais e o clip-path corta em cima/embaixo */
-.cabecalho, .topo, .secao, .rodape { --cor-faixa: transparent; box-shadow: 0 0 0 100vmax var(--cor-faixa); clip-path: inset(0 -100vmax); }
+/* Faixa de ponta a ponta sem sombra gigante (a sombra de 100vmax pesava a cada quadro da rolagem) */
+.cabecalho, .topo, .secao, .rodape { --cor-faixa: transparent; border-image: linear-gradient(var(--cor-faixa) 0 0) fill 0 / 0 / 0 100vmax; }
 
 /* ---- Topo em azul-noite, com uma luz azul atrás ---- */
 .cabecalho, .topo { --cor-faixa: var(--noite); background: var(--noite); }
@@ -112,7 +113,7 @@ body { background: var(--ceu); }
 .rodape a:hover { color: #fff; }
 
 /* As manchas de aquarela ficam mais discretas sobre o céu */
-.mancha { opacity: .45; }
+
 .obra[data-fase="rascunho"] [data-etapa="rascunho"] b, .obra[data-fase="montando"] [data-etapa="montando"] b, .obra[data-fase="no-ar"] [data-etapa="no-ar"] b { color: #0b5cad; }
 
 /* ===== Detalhes extras da variante "Noite e céu" (alt.html) ===== */
@@ -155,3 +156,6 @@ body { background: var(--ceu); }
 
 /* Celular: menu em pílulas escuras sobre o azul-noite */
 @media (max-width: 600px) { .cabecalho nav a { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); } }
+
+/* As manchas desfocadas ficam fixas e animadas atrás da página: desligadas aqui, onde as faixas já dão a cor */
+.mancha { display: none; }
