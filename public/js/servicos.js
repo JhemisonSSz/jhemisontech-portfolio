@@ -11,7 +11,6 @@
 //   publico       para quem serve (opcional)
 //   notas         avisos de transparência (opcional)
 //   cta           o texto do botão, que abre o WhatsApp com a "mensagem" já escrita
-//   destaque      true em UM serviço só: ganha o selo "Mais procurado" e ocupa a linha inteira no computador
 //   icone         o desenho (traços SVG, dentro de um quadro de 22 x 22)
 
 export const SERVICOS = [
@@ -23,9 +22,8 @@ export const SERVICOS = [
     itens: ["Apresentação dos serviços", "Preços", "Fotos", "Horários de funcionamento", "Localização", "Botão para WhatsApp",
       "Formulário de contato", "Agenda online", "Integração com redes sociais", "Estrutura preparada para mecanismos de busca", "Layout adaptado para celular"],
     publico: "Salões, barbearias, manicures, clínicas, profissionais autônomos, prestadores de serviço e pequenas empresas locais.",
-    cta: "Quero criar meu site",
+    cta: "Falar sobre um site",
     mensagem: "Olá, Jhemison! Vim pelo site da NovJ Digital e quero criar o site do meu negócio.",
-    destaque: true,
     icone: '<circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16"/>',
   },
   {
@@ -37,7 +35,7 @@ export const SERVICOS = [
       "Histórico de movimentações", "Pedidos", "Painel de gerenciamento", "Controle de caixa", "PDV", "Pagamento por Pix",
       "Pagamento por cartão", "Pagamento em dinheiro"],
     notas: ["Os recursos disponíveis dependem da solução contratada e das integrações necessárias para o negócio."],
-    cta: "Quero vender pela internet",
+    cta: "Falar sobre loja virtual",
     mensagem: "Olá, Jhemison! Vim pelo site da NovJ Digital e quero uma loja virtual para vender pela internet.",
     icone: '<path d="M4 7h14l-1.3 13H5.3z"/><path d="M8 7a3 3 0 0 1 6 0"/>',
   },
@@ -51,7 +49,7 @@ export const SERVICOS = [
       { nome: "Academias", itens: ["Reserva de aulas", "Cadastro de alunos", "Mensalidades", "Controle de planos", "Acompanhamento de pagamentos"] },
       { nome: "Lanchonetes e restaurantes", itens: ["Cardápio", "Pedidos", "Painel de atendimento", "Organização de produtos", "Controle de caixa"] },
     ],
-    cta: "Quero organizar meu negócio",
+    cta: "Pedir sistema sob medida",
     mensagem: "Olá, Jhemison! Vim pelo site da NovJ Digital e quero um sistema para organizar o meu negócio.",
     icone: '<rect x="3" y="5" width="16" height="15" rx="2"/><path d="M3 9h16M7 13h3M7 16h6"/>',
   },
@@ -62,7 +60,7 @@ export const SERVICOS = [
     listaTitulo: "Possibilidades",
     itens: ["Escolha do serviço", "Escolha do profissional", "Seleção de data e horário", "Confirmação do agendamento",
       "Organização da agenda", "Lembretes, conforme a configuração", "Integração com o site ou WhatsApp"],
-    cta: "Quero uma agenda online",
+    cta: "Conhecer agendamento online",
     mensagem: "Olá, Jhemison! Vim pelo site da NovJ Digital e quero uma agenda online para o meu negócio.",
     icone: '<rect x="3" y="5" width="16" height="15" rx="2"/><path d="M3 9h16M7 2v4M15 2v4M8 14l2 2 4-4"/>',
   },
@@ -78,7 +76,7 @@ export const SERVICOS = [
       "O comportamento do agente depende das informações, regras e integrações configuradas para cada negócio. O atendimento automatizado não substitui necessariamente o atendimento humano em todas as situações.",
       "Quando for utilizada a API oficial do WhatsApp, podem existir custos relacionados às mensagens e às regras da plataforma. Esses custos devem ser informados antes da contratação e podem ser cobrados diretamente pela plataforma ou repassados conforme o contrato.",
     ],
-    cta: "Quero automatizar meu atendimento",
+    cta: "Falar sobre automação",
     mensagem: "Olá, Jhemison! Vim pelo site da NovJ Digital e quero automatizar o atendimento do meu negócio.",
     icone: '<rect x="4" y="7" width="14" height="11" rx="3"/><path d="M11 3v4M8 12h.01M14 12h.01M9 15h4"/>',
   },

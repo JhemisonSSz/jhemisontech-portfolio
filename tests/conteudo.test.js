@@ -1,4 +1,4 @@
-// Testes do conteúdo da página: a marca NovJ Digital e as seções do documento "NovJ Digital atualizado".
+// Testes do conteúdo da página: a marca NovJ Digital e as sete seções da página.
 // O index.html traz tudo escrito direto no HTML (para o Google e para quem não roda JavaScript).
 // Se alguém mudar os dados e esquecer de rodar "npm run gerar", o teste avisa.
 import { test } from "node:test";
@@ -6,12 +6,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SERVICOS } from "../public/js/servicos.js";
-import { injetar } from "../public/js/conteudo.js";
+import { PROJETOS } from "../public/js/projetos.js";
+import { card, esc, injetar } from "../public/js/conteudo.js";
 
 const INDEX = fileURLToPath(new URL("../public/index.html", import.meta.url));
 const html = readFileSync(INDEX, "utf8").replace(/\r\n/g, "\n");
 // Só o que o visitante lê: sem os dados para o Google, sem as tags e com os espaços normalizados
-const corpo = html.split("<body>")[1];
+const corpo = html.split(/<body[^>]*>/)[1];
 const texto = corpo.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const secao = (id) => {
   const m = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`));
@@ -33,28 +34,23 @@ test("marca NovJ Digital: nome, título da aba e rodapé, sem o nome antigo no t
   assert.ok(texto.includes("Seu negócio na vitrine da internet, sem complicação."));
 });
 
-test("menu com as sete seções, na ordem da página (Projetos logo depois de Serviços)", () => {
+test("marcador que falta ou que sobrou no index.html interrompe o gerador", () => {
+  assert.throws(() => injetar(html.replace("<!-- gerar:passos -->", "")), /gerar:passos/);
+  assert.throws(() => injetar(`${html}<!-- gerar:dores --><!-- /gerar:dores -->`), /gerar:dores/);
+});
+
+test("menu com as sete seções, na ordem da página", () => {
   const nav = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
   const links = [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(links, [
-    ["#topo", "Início"], ["#servicos", "Serviços"], ["#projetos", "Projetos"], ["#como-funciona", "Como funciona"],
-    ["#sobre", "Sobre"], ["#perguntas", "Perguntas frequentes"], ["#contato", "Contato"],
+    ["#topo", "Início"], ["#projetos", "Projetos"], ["#servicos", "Serviços"], ["#como-funciona", "Como funciona"],
+    ["#perguntas", "Perguntas"], ["#sobre", "Sobre"], ["#contato", "Contato"],
   ]);
 });
 
-test("seções na ordem: topo, você se identifica, benefícios, serviços, projetos, contratação, como funciona, sobre, confiança, perguntas, contato", () => {
+test("sete seções na ordem: topo, projetos, serviços, como funciona, perguntas, sobre, contato", () => {
   const ids = [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ["topo", "dores", "beneficios", "servicos", "projetos", "contratacao", "como-funciona", "sobre", "confianca", "perguntas", "contato"]);
-});
-
-test("você se identifica: as situações do dia a dia e o convite para conversar", () => {
-  const d = secao("dores");
-  assert.ok(d.includes("Você se identifica?"));
-  // Uma situação por serviço (site e IA com duas), e só uma falando de responder mensagens
-  assert.equal((html.match(/<ul class="dores">([\s\S]*?)<\/ul>/)[1].match(/<li>/g) || []).length, 7);
-  for (const t of ["não encontra um site", "anota pedido na mão", "no fim do mês é difícil saber quanto entrou",
-    "dois clientes marcam no mesmo horário", "demorou para responder", "Tarefas repetitivas"]) assert.ok(d.includes(t), t);
-  assert.ok(d.includes("Quero resolver isso no meu negócio"));
+  assert.deepEqual(ids, ["topo", "projetos", "servicos", "como-funciona", "perguntas", "sobre", "contato"]);
 });
 
 test("serviços no celular: listas longas com botão 'Ver todos', escondido sem JavaScript", () => {
@@ -66,32 +62,35 @@ test("serviços no celular: listas longas com botão 'Ver todos', escondido sem 
   assert.match(css, /\.ver-todos \{ display: none; \}/, "no computador o botão não aparece");
 });
 
-test("topo: título, subtítulo, texto complementar e os dois botões", () => {
+test("topo: título, para quem é, a dor principal em uma frase e os dois botões", () => {
   const t = secao("topo");
-  assert.ok(t.includes("Seu negócio na vitrine da internet , sem complicação.") || t.includes("Seu negócio na vitrine da internet, sem complicação."));
-  assert.ok(t.includes("Sites profissionais, lojas virtuais, sistemas sob medida e automações para ajudar pequenos negócios a vender mais, organizar a rotina e atender melhor seus clientes."));
-  assert.ok(t.includes("Você explica como funciona o seu negócio. A NovJ Digital ajuda a transformar essa rotina em uma solução digital simples e funcional."));
+  assert.ok(t.includes("Seu negócio na vitrine da internet, sem complicação."));
+  assert.ok(t.includes("para pequenos negócios e profissionais autônomos."));
+  assert.ok(t.includes("se perdem entre o caderno e o WhatsApp"));
   assert.match(html, /<a id="zap-topo" class="btn" href="https:\/\/wa\.me\/5573988045634\?text=[^"]+"[^>]*>Falar pelo WhatsApp<\/a>/);
-  assert.ok(html.includes('<a id="ver-solucoes" class="btn-secundario" href="#servicos">Ver soluções</a>'));
+  assert.ok(html.includes('<a id="ver-projetos" class="btn-secundario" href="#projetos">Ver projetos</a>'));
 });
 
-test("benefícios: título, texto e os quatro benefícios", () => {
-  const b = secao("beneficios");
-  assert.ok(b.includes("Tecnologia feita para a realidade do seu negócio"));
-  assert.ok(b.includes("Você não precisa entender de programação para ter uma solução profissional."));
-  for (const t of ["Mais profissionalismo", "Mais organização", "Mais agilidade", "Suporte direto"]) assert.ok(b.includes(t), t);
-  assert.ok(b.includes("Fale diretamente com Jhemison pelo WhatsApp, sem intermediários e sem atendimento impessoal."));
+test("projetos: o que está no ar e o que é protótipo aparece no card, sem falar em acesso ao painel", () => {
+  const p = secao("projetos");
+  assert.equal((html.match(/<article class="projeto"/g) || []).length, PROJETOS.length);
+  assert.equal((html.match(/class="status status-no-ar">Sistema no ar</g) || []).length, 1);
+  assert.equal((html.match(/class="status">Protótipo</g) || []).length, PROJETOS.length - 1);
+  assert.equal((p.match(/Pedir algo parecido/g) || []).length, PROJETOS.length);
+  assert.equal((html.match(/class="ver-site"/g) || []).length, 1);
+  assert.ok(!/acesso ao painel|Abra e teste|funcionando de verdade/i.test(texto));
+  assert.ok(!html.includes("pedir-painel"));
 });
 
 test("serviços: os cinco do documento, cada um com título, lista e o botão próprio", () => {
   assert.deepEqual(SERVICOS.map((s) => s.rotulo), ["Sites profissionais", "Lojas virtuais", "Sistemas sob medida", "Agendamento online", "Agentes de IA e automações"]);
-  assert.deepEqual(SERVICOS.map((s) => s.cta), ["Quero criar meu site", "Quero vender pela internet", "Quero organizar meu negócio", "Quero uma agenda online", "Quero automatizar meu atendimento"]);
+  assert.deepEqual(SERVICOS.map((s) => s.cta), ["Falar sobre um site", "Falar sobre loja virtual", "Pedir sistema sob medida", "Conhecer agendamento online", "Falar sobre automação"]);
   const s = secao("servicos");
   for (const titulo of ["Sites para colocar seu negócio na internet", "Venda seus produtos pela internet", "Um sistema adaptado ao seu negócio",
     "Deixe o cliente marcar o horário sozinho", "Atenda melhor sem precisar responder tudo manualmente"]) {
     assert.ok(html.includes(`<h3>${titulo}</h3>`), titulo);
   }
-  for (const cta of SERVICOS.map((x) => x.cta)) assert.ok(s.includes(`${cta} →`), cta);
+  for (const cta of SERVICOS.map((x) => x.cta)) assert.ok(s.includes(cta), cta);
   assert.equal(SERVICOS[0].itens.length, 11);
   assert.equal(SERVICOS[1].itens.length, 15);
   assert.deepEqual(SERVICOS[2].grupos.map((g) => g.nome), ["Barbearias e salões", "Academias", "Lanchonetes e restaurantes"]);
@@ -101,7 +100,8 @@ test("serviços: os cinco do documento, cada um com título, lista e o botão pr
   assert.ok(s.includes("Os recursos disponíveis dependem da solução contratada e das integrações necessárias para o negócio."));
   assert.ok(s.includes("O atendimento automatizado não substitui necessariamente o atendimento humano em todas as situações."));
   assert.ok(s.includes("Quando for utilizada a API oficial do WhatsApp, podem existir custos relacionados às mensagens"));
-  assert.equal(SERVICOS.filter((x) => x.destaque).length, 1);
+  assert.ok(!html.includes("Mais procurado"), "sem selo promocional");
+  assert.ok(!/>\s*Quero /.test(html), "botões com ação direta, sem 'Quero...'");
 });
 
 test("sem promessas que não dá para garantir, e sem preços na página", () => {
@@ -109,23 +109,12 @@ test("sem promessas que não dá para garantir, e sem preços na página", () =>
   assert.ok(!/R\$/.test(html), "nenhum valor em reais aparece na página");
 });
 
-test("modelo de contratação: implantação, mensalidade, pequenas alterações e o que é cobrado à parte", () => {
-  const c = secao("contratacao");
-  assert.ok(c.includes("Implantação uma vez. Suporte e manutenção todos os meses."));
-  for (const t of ["A implantação pode incluir", "A mensalidade pode incluir, conforme a proposta", "Exemplos de pequenas alterações", "O que pode ser cobrado à parte"]) {
-    assert.ok(c.includes(t), t);
-  }
-  assert.ok(c.includes("Até duas pequenas alterações por mês"));
-  assert.ok(c.includes("Tudo deve ser combinado antes da execução."));
-  assert.ok(!html.includes("Toda mensalidade inclui"), "o quadro antigo saiu");
-});
-
-test("como funciona: as quatro etapas do documento e o convite para conversar", () => {
+test("como funciona: etapas, contratação e o que fica combinado, na mesma seção", () => {
   const c = secao("como-funciona");
   assert.ok(c.includes("Sem complicação e sem você precisar entender de tecnologia"));
-  for (const t of ["A gente conversa", "Você vê uma prévia", "Ajustamos juntos", "Seu negócio fica no ar"]) assert.ok(c.includes(t), t);
-  assert.ok(c.includes("Depois da aprovação, a solução é publicada."));
-  assert.ok(c.includes("Quero conversar sobre meu projeto"));
+  for (const t of ["A gente conversa", "Você vê uma prévia", "Ajustamos juntos", "Seu negócio fica no ar",
+    "Implantação", "Mensalidade", "À parte", "até duas pequenas alterações por mês", "sempre antes da execução",
+    "Antes de começar, fica combinado", "regras de cancelamento", "Conversar sobre um projeto"]) assert.ok(c.includes(t), t);
 });
 
 test("sobre: quem está por trás da NovJ Digital, com foto e a frase de destaque", () => {
@@ -138,17 +127,11 @@ test("sobre: quem está por trás da NovJ Digital, com foto e a frase de destaqu
   assert.ok(s.includes("Tecnologia das grandes empresas, apresentada de um jeito simples para pequenos negócios."));
 });
 
-test("confiança e transparência: o que fica combinado antes de começar", () => {
-  const c = secao("confianca");
-  assert.ok(c.includes("Antes de começar, você recebe uma explicação sobre o que será desenvolvido"));
-  for (const t of ["O que será entregue", "Prazo estimado", "Regras de cancelamento", "Condições para usar domínio próprio"]) assert.ok(c.includes(t), t);
-});
-
 test("contato: WhatsApp em destaque, número escrito e orçamento sem compromisso", () => {
   const c = secao("contato");
   assert.ok(c.includes("(73) 98804-5634"));
   assert.match(c, /orçamento sem compromisso/i);
-  assert.ok(c.includes("Contar o que eu preciso"));
+  assert.match(html, /<a id="zap-contato" class="btn btn-grande" href="https:\/\/wa\.me\/5573988045634\?text=[^"]+"/);
   assert.ok(c.includes("@novj.jhemison") && html.includes('href="https://instagram.com/novj.jhemison"'));
   assert.ok(c.includes("novj@outlook.com.br") && html.includes('href="mailto:novj@outlook.com.br"'));
   // No celular o botão do WhatsApp fica sempre à mão
@@ -171,4 +154,24 @@ test("SEO: nome novo, endereço atual, descrição do tamanho certo e cidade só
   assert.match(html, /"alternateName":"JhemisonTech"/);
   assert.match(html, /"addressLocality":"Itamaraju"/);
   assert.ok(!/Itamaraju|extremo sul/i.test(texto), "a cidade não aparece no texto da página");
+});
+
+test("links externos abrem em nova aba com rel=\"noopener noreferrer\"", () => {
+  const externos = [...corpo.matchAll(/<a [^>]*href="https?:[^>]*>/g)].map((m) => m[0]);
+  assert.ok(externos.length > 10);
+  for (const a of externos) assert.ok(a.includes('target="_blank" rel="noopener noreferrer"'), a);
+});
+
+test("textos dos dados são escapados antes de ir para o HTML", () => {
+  assert.equal(esc(`<img src=x onerror="a('&')">`), "&lt;img src=x onerror=&quot;a(&#39;&amp;&#39;)&quot;&gt;");
+  const malicioso = '"><script>alert(1)</script>';
+  const p = card({ id: malicioso, titulo: malicioso, rotulo: malicioso, nome: malicioso, frase: malicioso, etiquetas: [malicioso],
+    convite: malicioso, mensagem: malicioso, url: malicioso, prints: { pc: malicioso, cel: malicioso }, painel: [malicioso, malicioso] });
+  assert.ok(!p.includes("<script"));
+});
+
+test("acessibilidade: um h1, um h2 por seção e imagens com descrição", () => {
+  assert.equal((html.match(/<h1/g) || []).length, 1);
+  for (const [bloco] of html.matchAll(/<section id="(?!topo)[\s\S]*?<\/section>/g)) assert.equal((bloco.match(/<h2/g) || []).length, 1);
+  for (const [img] of html.slice(html.indexOf("<main>"), html.indexOf("</main>")).matchAll(/<img[^>]*>/g)) assert.match(img, /alt="[^"]+"/);
 });

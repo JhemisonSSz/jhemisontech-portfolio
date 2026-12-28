@@ -1,5 +1,5 @@
-// gerar.mjs — Grava no public/index.html os cards dos projetos, os serviços e o contato.
-// Rode depois de mudar projetos.js, servicos.js ou contato.js:   npm run gerar
+// gerar.mjs — Grava no public/index.html os projetos, os serviços, o "Como funciona", as perguntas e o contato.
+// Rode depois de mudar projetos.js, servicos.js, planos.js ou contato.js:   npm run gerar
 // (o "npm test" avisa se você esquecer).
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

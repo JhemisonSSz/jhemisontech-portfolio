@@ -24,7 +24,8 @@ function mostrar(artigo, foto) {
   artigo.querySelectorAll("[data-foto]").forEach((b) => b.classList.toggle("ativa", Number(b.dataset.foto) === foto));
   const verSite = artigo.querySelector(".ver-site");
   if (verSite) verSite.hidden = painel;
-  artigo.querySelector(".pedir-painel").hidden = !painel;
+  const pedirPainel = artigo.querySelector(".pedir-painel");
+  if (pedirPainel) pedirPainel.hidden = !painel;
 }
 
 // ---- Print ampliado ----

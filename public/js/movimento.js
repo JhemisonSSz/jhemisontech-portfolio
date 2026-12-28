@@ -1,17 +1,16 @@
 // movimento.js — Dá movimento à página enquanto a pessoa rola:
-//   - os blocos (cards, passos, perguntas...) sobem e aparecem quando entram na tela, um depois do outro;
-//   - o resto (topo, brilho do serviço em destaque, abrir pergunta) é só CSS, no estilo.css.
+//   - os blocos (cards, passos, perguntas...) aparecem de leve quando entram na tela, um depois do outro;
+//   - o resto (topo, abrir pergunta) é só CSS, no estilo.css.
 // Sem JavaScript, ou para quem pediu "reduzir movimento" no aparelho, tudo aparece parado e completo.
 
 // O que aparece ao rolar. Itens irmãos (ex.: os cards de um grid) entram um depois do outro.
 export const ALVOS = [
   ".secao > h2", ".secao > .sub",
-  ".dores li", ".beneficio", ".projeto", ".servico", ".bloco-contratacao", ".aviso",
-  ".passos li", ".confianca-lista li", ".pergunta", ".frase-destaque",
+  ".projeto", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta",
   ".foto-sobre", ".sobre-texto", ".contato .btn-grande", ".contato-item",
 ];
 
-const ATRASO_MS = 90;      // tempo entre um item e o próximo do mesmo grupo
+const ATRASO_MS = 70;      // tempo entre um item e o próximo do mesmo grupo
 
 function iniciar() {
   const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

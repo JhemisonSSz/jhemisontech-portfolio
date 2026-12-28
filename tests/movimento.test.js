@@ -25,11 +25,11 @@ test("quem pediu 'reduzir movimento' vê tudo parado", () => {
   const bloco = css.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n\}/g).join("\n");
   assert.match(bloco, /\[data-revela\]/);
   assert.match(bloco, /\.topo > \*/);
-  assert.match(bloco, /\.servico-destaque/);
+  assert.match(bloco, /scroll-behavior: auto/);
 });
 
 test("revela os blocos principais da página", () => {
-  for (const alvo of [".projeto", ".servico", ".beneficio", ".bloco-contratacao", ".passos li", ".pergunta", ".confianca-lista li"]) {
+  for (const alvo of [".projeto", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta"]) {
     assert.ok(ALVOS.includes(alvo), alvo);
   }
 });

@@ -1,43 +1,82 @@
-// Visual "Noite e céu": topo com o site se montando, números verdadeiros e projetos em trilho no computador
+// Visual "Editorial Linho Minimalista": paleta, topo com o site se montando, grade de projetos e animações leves
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
-import { PROJETOS } from "../public/js/projetos.js";
+import { readFileSync, existsSync, statSync } from "node:fs";
 
 const url = c => new URL(`../public/${c}`, import.meta.url);
 const ler = c => readFileSync(url(c), "utf8");
 const html = ler("index.html");
+const estilo = ler("css/estilo.css");
+const noite = ler("css/noite.css");
+const vitrine = ler("js/vitrine.js");
 
-test("topo: texto à esquerda e o site se montando à direita (sem print)", () => {
+// Contraste entre duas cores, pela conta do WCAG
+const luz = cor => {
+  const [r, g, b] = cor.match(/\w\w/g).map(h => parseInt(h, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b;
+};
+const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+const token = nome => estilo.match(new RegExp(`--${nome}: (#[0-9a-f]{6});`))[1];
+
+test("paleta: as cores do Linho estão nos tokens e o azul-noite saiu", () => {
+  assert.deepEqual(["fundo", "superficie", "borda", "texto", "ancora", "texto-suave", "acento", "acento-apoio"].map(token),
+    ["#f4f1ea", "#faf8f4", "#e3ddd2", "#1c1f1d", "#1c1f1d", "#5a625e", "#b85d3b", "#3b594b"]);
+  assert.ok(!/#0b1524|#7cc4ff|#2f8fe6|#0b5cad|--azul/i.test(estilo + noite + html));
+  assert.ok(!/box-shadow/.test(estilo + noite), "sem sombras");
+});
+
+test("contraste: textos e botões passam no nível AA (4,5:1)", () => {
+  for (const [frente, fundo] of [[token("texto"), token("fundo")], [token("texto-suave"), token("fundo")], [token("texto-suave"), token("superficie")],
+    [token("acento-apoio"), token("fundo")], ["#ffffff", token("acento-botao")], ["#ffffff", token("acento-forte")], ["#ffffff", token("acento-apoio")], ["#c9c5bb", token("ancora")]]) {
+    assert.ok(contraste(frente, fundo) >= 4.5, `${frente} sobre ${fundo}: ${contraste(frente, fundo).toFixed(2)}`);
+  }
+  assert.ok(contraste(token("borda-forte"), token("fundo")) >= 3, "contorno dos botões");
+});
+
+test("topo: texto à esquerda e o site se montando à direita (sem print e sem números)", () => {
   assert.match(html, /<section id="topo" class="topo topo-novo">/);
   assert.match(html, /<div class="obra" data-fase="no-ar" aria-hidden="true">/);
-  const topo = html.slice(html.indexOf('id="topo"'), html.indexOf('id="dores"'));
+  const topo = html.slice(html.indexOf('id="topo"'), html.indexOf('id="projetos"'));
   assert.ok(!/<img/.test(topo));
+  assert.ok(!html.includes("data-contar"));
   assert.ok(topo.includes("<!-- gerar:topo-cta -->"), "o gerador continua mandando nos botões do topo");
 });
 
-test("número de projetos no topo é o número de projetos de verdade", () => {
-  assert.match(html, new RegExp(`data-contar="${PROJETOS.length}">${PROJETOS.length}</strong><span>projetos funcionando`));
+test("projetos: duas colunas no computador e uma no celular, sem trilho", () => {
+  assert.match(estilo, /\.projetos \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(estilo, /@media \(min-width: 900px\) \{ \.projetos \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/);
+  assert.ok(!/trilho/.test(estilo + noite + vitrine));
+});
+
+test("botão flutuante do WhatsApp: só em telas pequenas", () => {
+  assert.match(estilo, /^\.zap-flutuante \{ display: none; \}/m);
+  assert.match(estilo, /@media \(max-width: 600px\) \{\s*\.zap-flutuante \{ position: fixed/);
 });
 
 test("estilos e scripts ligados, com versões fixas", () => {
-  assert.match(html, /<link rel="stylesheet" href="css\/noite\.css">/);
+  assert.ok(html.indexOf("css/estilo.css") < html.indexOf("css/noite.css"), "o noite.css vem depois");
   assert.match(html, /gsap\/3\.12\.5\/gsap\.min\.js/);
   assert.match(html, /gsap\/3\.12\.5\/ScrollTrigger\.min\.js/);
-  // Rolagem nativa: a suave (Lenis) travava a roda do mouse no topo; faixas sem a sombra gigante
+  // Rolagem nativa: a suave (Lenis) travava a roda do mouse no topo
   assert.ok(!/lenis/i.test(html));
-  assert.ok(!/100vmax var\(--cor-faixa\)/.test(ler("css/noite.css")));
   assert.match(html, /<script src="js\/vitrine\.js" defer><\/script>/);
   assert.ok(existsSync(url("css/noite.css")));
 });
 
-test("movimento: desliga com 'reduzir movimento' e não anima duas vezes o topo", () => {
-  const js = ler("js/vitrine.js");
-  assert.equal(js.split("prefers-reduced-motion: reduce").length - 1, 2);
-  assert.match(js, /classList\.add\('com-gsap'\)/);
-  assert.match(ler("css/noite.css"), /\.topo-novo\.com-gsap > \*\s*\{ animation: none; \}/);
+test("animações: sem efeitos de vitrine, desligam com 'reduzir movimento' e o topo não anima duas vezes", () => {
+  assert.ok(!/pointermove|quickTo|data-contar|palavra|--mx/.test(vitrine));
+  assert.match(vitrine, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+  assert.match(vitrine, /if \(!window\.gsap\) return;/);
+  assert.match(vitrine, /classList\.add\('com-gsap'\)/);
+  assert.match(noite, /\.topo-novo\.com-gsap > \*\s*\{ animation: none; \}/);
 });
 
-test("celular: os botões do menu ficam legíveis sobre o azul-noite", () => {
-  assert.match(ler("css/noite.css"), /\.cabecalho nav a \{ background: rgba\(255, 255, 255, \.08\); border-color: rgba\(255, 255, 255, \.18\); \}/);
+test("negócios de exemplo: endereços '.exemplo', que não podem ser de uma empresa real", () => {
+  const sites = [...vitrine.matchAll(/site: '([^']+)'/g)].map(m => m[1]);
+  assert.equal(sites.length, 4);
+  for (const s of [...sites, html.match(/class="endereco">([^<]+)</)[1]]) assert.match(s, /\.exemplo$/);
+});
+
+test("logo leve: até 30 KB", () => {
+  assert.ok(statSync(url("img/logo-luz.png")).size <= 30 * 1024);
 });
