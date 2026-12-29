@@ -38,7 +38,7 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
   sombras nem brilhos. Os valores ficam no começo do `estilo.css`.
 - **Topo:** à direita, um site desenhado em HTML passa por **Conversa → Montagem → No ar**, uma vez para cada negócio
   da lista `NEGOCIOS` (`js/vitrine.js`), e para. Os endereços terminam em `.exemplo`, para nunca serem de uma empresa real.
-- **Projetos:** carrossel que troca sozinho a cada 6 segundos (`TEMPO_MS`, no `js/carrossel.js`): dois cards por vez a
+- **Projetos:** carrossel que troca sozinho a cada 3 segundos (`TEMPO_MS`, no `js/carrossel.js`): dois cards por vez a
   partir de 700 px, um no celular. Espera com o mouse ou o dedo em cima. Os traços embaixo mostram a posição e levam a um projeto.
   A ordem é a do `projetos.js`: Agendanov, sites, sistemas sob medida e lojas online.
 - **Botão flutuante do WhatsApp:** só até 600 px de largura.

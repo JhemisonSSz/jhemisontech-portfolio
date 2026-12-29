@@ -3,7 +3,7 @@
 // e levam a um projeto quando clicados.
 // Espera enquanto a pessoa lê: mouse em cima, dedo na lista, foco do teclado, print ampliado, fora da tela ou outra aba.
 // Sem JavaScript, ou com "reduzir movimento", os projetos ficam em grade, todos à mostra.
-const TEMPO_MS = 6000;
+const TEMPO_MS = 3000;
 
 function iniciar(lista) {
   const cards = [...lista.querySelectorAll(".projeto")];
