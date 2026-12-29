@@ -16,7 +16,7 @@ Retrato do projeto em 28/12/2026, com a página de sete seções e o visual "Edi
 | Fonte dos títulos | Bricolage Grotesque, pelo Google Fonts; o resto usa a fonte do sistema |
 | Hospedagem | Firebase Hosting: projeto `novjdigital`, site `novj` |
 | Código | `JhemisonSSz/jhemisontech-portfolio`, no GitHub |
-| Testes | 44, com o executor nativo do Node |
+| Testes | 45, com o executor nativo do Node |
 
 ## 2. Como o projeto funciona
 
@@ -133,13 +133,15 @@ O estilo se chama "Editorial Linho Minimalista": bordas finas, muito respiro e n
 | `--acento-botao` | `#b45a38` | Fundo dos botões |
 | `--acento-apoio` | `#3b594b` | Sálvia: selo "Sistema no ar", ícones |
 
+O logo tem uma cor só dele: a luz da lâmpada é ocre, `#d9a441`. No Instagram e em materiais antigos ela ainda pode aparecer azul.
+
 O `--acento-botao` existe porque texto branco sobre o terracota exato fica em 4,498:1, logo abaixo do mínimo de 4,5:1. Os testes conferem o contraste das principais combinações.
 
 As principais larguras em que o layout muda são 600, 900 e 960 px.
 
 ## 7. Google e prévia de links
 
-O `<head>` do `index.html` traz título, descrição, endereço canônico, dados Open Graph (a prévia no WhatsApp, com `img/og.jpg` de 1200×630) e dados estruturados `ProfessionalService`. A cidade, Itamaraju (BA), aparece só nos dados estruturados, de propósito: o texto da página atende o Brasil todo.
+O `<head>` do `index.html` traz título, descrição, endereço canônico, dados Open Graph (a prévia no WhatsApp, com `img/previa-linho.jpg` de 1200×630) e dados estruturados `ProfessionalService`. A cidade, Itamaraju (BA), aparece só nos dados estruturados, de propósito: o texto da página atende o Brasil todo.
 
 ## 8. Comandos
 
@@ -166,7 +168,7 @@ Para ver a página, abra `public/index.html` com o Live Server do VS Code. Com d
 | `conteudo.test.js` | 17 | HTML em dia, marcadores, seções, textos, ausência de preços, links externos, escape, SEO |
 | `dados.test.js` | 9 | Contatos, links do WhatsApp, campos dos projetos, existência dos prints |
 | `movimento.test.js` | 4 | Conteúdo visível sem JavaScript, "reduzir movimento" |
-| `noite.test.js` | 9 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo |
+| `noite.test.js` | 10 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo, imagem de prévia |
 | `planos.test.js` | 5 | Quantidade e ordem dos itens de cada seção |
 
 Vários testes fixam textos e quantidades. Se você mudar um deles de propósito, atualize também o teste. Eles leem os arquivos, mas não abrem um navegador: confira o visual e as animações à mão.
@@ -218,9 +220,7 @@ O design e o plano em `docs/2026-11-07-*` são registros da primeira versão: no
 
 ## 13. Pontos de atenção
 
-1. **A prévia do WhatsApp ainda usa o visual antigo.** `img/og.jpg` é branca e azul.
-2. **O logo mantém a aquarela azul**, a única cor fora da paleta nova.
-3. **Os prints dos protótipos ainda mostram a marca JTech.** O nome antigo da empresa aparece nas imagens da loja e da barbearia.
-4. **Imagens ficam 7 dias em cache.** Ao trocar uma imagem, use um nome novo se a mudança precisar aparecer logo.
-5. **GSAP e a fonte dos títulos dependem de serviços externos.** Se falharem, a página continua completa.
-6. **O `<body>` tem o atributo `data-task="T003"`**, pedido na especificação para validação. Pode ser removido depois.
+1. **Os prints dos protótipos ainda mostram a marca JTech.** O nome antigo da empresa aparece nas imagens da loja e da barbearia.
+2. **Imagens ficam 7 dias em cache.** Ao trocar uma imagem, use um nome novo se a mudança precisar aparecer logo.
+3. **GSAP e a fonte dos títulos dependem de serviços externos.** Se falharem, a página continua completa.
+4. **O `<body>` tem o atributo `data-task="T003"`**, pedido na especificação para validação. Pode ser removido depois.

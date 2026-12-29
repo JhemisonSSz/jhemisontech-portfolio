@@ -78,5 +78,15 @@ test("negócios de exemplo: endereços '.exemplo', que não podem ser de uma emp
 });
 
 test("logo leve: até 30 KB", () => {
-  assert.ok(statSync(url("img/logo-luz.png")).size <= 30 * 1024);
+  assert.ok(statSync(url("img/logo-novj.png")).size <= 30 * 1024);
+});
+
+test("prévia do link: a imagem existe, tem 1200 x 630 e é leve", () => {
+  const caminho = html.match(/<meta property="og:image" content="https:\/\/novj\.web\.app\/([^"]+)">/)[1];
+  const jpg = readFileSync(url(caminho));
+  assert.ok(jpg.length <= 300 * 1024);
+  // Percorre os blocos do JPEG até o que guarda altura e largura (SOF)
+  let i = 2;
+  while (!(jpg[i + 1] >= 0xc0 && jpg[i + 1] <= 0xc2)) i += 2 + jpg.readUInt16BE(i + 2);
+  assert.deepEqual([jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)], [1200, 630]);
 });

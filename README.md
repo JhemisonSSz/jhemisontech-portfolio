@@ -23,8 +23,8 @@ public/
   js/pagina.js      print ampliado, "Ver todos" no celular e abas do painel
   js/movimento.js   blocos que aparecem de leve ao rolar
   js/vitrine.js     o site se montando no topo e a linha do "Como funciona"
-  img/logo-luz.png  logo (lâmpada + cérebro com a luz azul)
-  img/og.jpg        imagem da prévia quando o link é enviado no WhatsApp
+  img/logo-novj.png  logo (lâmpada + cérebro, com a luz em ocre)
+  img/previa-linho.jpg  imagem da prévia quando o link é enviado no WhatsApp
   img/prints/       prints dos sites: {id}-pc.jpg e {id}-cel.jpg
 scripts/gerar.mjs   grava o HTML no index.html (para o Google e quem está sem JavaScript)
 tests/              testes dos dados e da página (npm test)
