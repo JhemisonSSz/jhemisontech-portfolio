@@ -40,6 +40,7 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
   da lista `NEGOCIOS` (`js/vitrine.js`), e para. Os endereços terminam em `.exemplo`, para nunca serem de uma empresa real.
 - **Projetos:** carrossel que gira sem parar, como uma roda, sem emenda (`VELOCIDADE`, em pixels por segundo, no
   `js/carrossel.js`): dois cards por vez a partir de 700 px, um no celular. Para com o mouse ou o dedo em cima.
+  Com "reduzir movimento" no aparelho, não gira sozinho: fica lado a lado, para arrastar.
   A ordem é a do `projetos.js`: Agendanov, sites, sistemas sob medida e lojas online.
 - **Botão flutuante do WhatsApp:** só até 600 px de largura.
 - **GSAP e ScrollTrigger** vêm do cdnjs com versão fixa (3.12.5). A rolagem é a do navegador.

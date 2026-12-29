@@ -51,12 +51,16 @@ nav a:hover { color: var(--texto); text-decoration: underline; text-decoration-c
 .sub { color: var(--texto-suave); max-width: 62ch; font-size: 1.05rem; }
 .secao-cta { margin-top: 48px; }
 
-/* ---- Projetos: carrossel (carrossel.js); sem JavaScript ou com "reduzir movimento", grade de 2 colunas no computador e 1 no celular ---- */
+/* ---- Projetos: carrossel (carrossel.js); sem JavaScript, grade de 2 colunas no computador e 1 no celular ---- */
 .projetos { display: grid; gap: 40px 32px; grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
 @media (min-width: 900px) { .projetos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .projetos.carrossel { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 88%; gap: 16px;
   overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .projetos.carrossel::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { /* não gira sozinho: a barra mostra que dá para rolar para o lado */
+  .projetos.carrossel { scrollbar-width: thin; padding-bottom: 12px; }
+  .projetos.carrossel::-webkit-scrollbar { display: block; height: 8px; }
+}
 @media (min-width: 700px) { .projetos.carrossel { gap: 32px; grid-auto-columns: calc((100% - 32px) / 2); } }
 .projeto { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; }
 .print { position: relative; cursor: zoom-in; aspect-ratio: 16 / 10; background: var(--borda); border-bottom: 1px solid var(--borda); overflow: hidden; }

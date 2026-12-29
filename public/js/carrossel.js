@@ -2,9 +2,12 @@
 // A lista é repetida uma vez: quando a primeira volta termina, a posição recua uma volta inteira e, como o desenho é
 // o mesmo, a emenda não aparece. A rolagem é a do navegador: dá para arrastar com o dedo para os dois lados.
 // Para enquanto a pessoa lê: mouse em cima, dedo na lista, foco do teclado, print ampliado, fora da tela ou outra aba.
-// Sem JavaScript, ou com "reduzir movimento", os projetos ficam em grade, todos à mostra.
+// Com "reduzir movimento" no aparelho, não gira sozinho: fica lado a lado, para arrastar com o dedo ou pela barra.
+// Sem JavaScript, os projetos ficam em grade, todos à mostra.
 const VELOCIDADE = 60;     // pixels por segundo (60 = 1 pixel por quadro na maioria das telas, o mais liso)
 const ESPERA_MS = 400;     // depois de um arrasto, espera a rolagem da pessoa terminar
+
+const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function iniciar(lista) {
   const cards = [...lista.querySelectorAll(".projeto")];
@@ -46,7 +49,7 @@ function iniciar(lista) {
     cancelAnimationFrame(quadro);
     velocidade = 0;
     antes = performance.now();
-    if (naTela && !document.hidden) quadro = requestAnimationFrame(girar);
+    if (naTela && !document.hidden && !calmo.matches) quadro = requestAnimationFrame(girar);
   }
 
   // Rolagem feita pela pessoa (dedo, touchpad ou teclado): o giro continua de onde ela deixou
@@ -64,8 +67,9 @@ function iniciar(lista) {
     lista.addEventListener(tipo, (e) => { dedo = e.touches.length > 0 && tipo !== "touchcancel"; }, { passive: true });
   }
   document.addEventListener("visibilitychange", ligar);
-  new IntersectionObserver(([e]) => {
-    naTela = e.isIntersecting;
+  calmo.addEventListener("change", ligar);
+  new IntersectionObserver((avisos) => {
+    naTela = avisos.at(-1).isIntersecting; // o último aviso é o que vale, se chegarem vários juntos
     // Com a seção à vista, carrega todos os prints: nenhum card entra vazio
     if (naTela) lista.querySelectorAll("img[loading]").forEach((img) => { img.loading = "eager"; });
     ligar();
@@ -73,5 +77,4 @@ function iniciar(lista) {
 }
 
 const lista = document.querySelector("#lista-projetos");
-const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (lista && !calmo && "IntersectionObserver" in window) iniciar(lista);
+if (lista && "IntersectionObserver" in window) iniciar(lista);
