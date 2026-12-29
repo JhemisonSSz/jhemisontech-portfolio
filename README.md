@@ -36,8 +36,9 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
 - **Cores:** fundo linho, cards marfim, texto grafite, terracota nos botões e sálvia no selo "Sistema no ar". Sem
   sombras nem brilhos. Os valores ficam no começo do `estilo.css`.
 - **Topo:** à direita, um site desenhado em HTML passa por **Conversa → Montagem → No ar**, uma vez para cada negócio
-  da lista `NEGOCIOS` (`js/vitrine.js`), e para. A barra da janela mostra só "Exemplo de…", sem endereço.
-- **Projetos:** grade de 2 colunas a partir de 900 px e de 1 coluna abaixo disso.
+  da lista `NEGOCIOS` (`js/vitrine.js`), e para. A barra da janela mostra a etapa
+  ("etapa 1 · briefing"), sem endereço. Clicar em uma etapa mostra ela por 6 segundos, e o ciclo segue dali.
+- **Projetos:** grade de 2 colunas a partir de 900 px. Abaixo disso, os cards ficam lado a lado e encaixam ao deslizar (só CSS).
   A ordem é a do `projetos.js`: Agendanov, sites, sistemas sob medida e lojas online.
 - **Botão flutuante do WhatsApp:** só até 600 px de largura.
 - **GSAP e ScrollTrigger** vêm do cdnjs com versão fixa (3.12.5). A rolagem é a do navegador.

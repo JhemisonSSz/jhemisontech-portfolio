@@ -1,46 +1,78 @@
 // vitrine.js — Os dois enfeites da página: o site se montando no topo (a "obra") e a linha do "Como funciona".
-// Com "reduzir movimento" nada roda: a página fica completa e parada, com o site do topo já "No ar".
+// Com "reduzir movimento" nada anda sozinho: o site do topo fica "No ar" e as etapas só trocam no clique.
 // O GSAP vem de fora (cdnjs): se ele falhar, só a entrada do topo e a linha deixam de se mexer.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Obra: o mesmo processo para quatro tipos de negócio, uma vez cada; depois fica parado no "No ar" ----
-  // Na barra da janela vai só a descrição do exemplo, sem endereço: nenhum domínio inventado pode ser confundido com um real.
+  // Sem endereço de site: nenhum domínio inventado pode ser confundido com um real.
   const NEGOCIOS = [
-    { nome: 'Restaurante Modelo', botao: 'Ver cardápio', exemplo: 'Exemplo de site para restaurante', tema: '#9c4c2f', claro: '#f5e8e0' },
-    { nome: 'Loja Modelo', botao: 'Comprar agora', exemplo: 'Exemplo de loja virtual', tema: '#6b5a2e', claro: '#f1ecdc' },
-    { nome: 'Academia Modelo', botao: 'Fazer matrícula', exemplo: 'Exemplo de site para academia', tema: '#1c1f1d', claro: '#e8e6df' },
-    { nome: 'Clínica Modelo', botao: 'Agendar consulta', exemplo: 'Exemplo de site para clínica', tema: '#3b594b', claro: '#e9ece4' },
+    { nome: 'Restaurante Modelo', botao: 'Ver cardápio', cartoes: ['Cardápio', 'Horários', 'WhatsApp'], tema: '#9c4c2f', claro: '#f5e8e0' },
+    { nome: 'Loja Modelo', botao: 'Comprar agora', cartoes: ['Produtos', 'Entrega', 'WhatsApp'], tema: '#6b5a2e', claro: '#f1ecdc' },
+    { nome: 'Academia Modelo', botao: 'Fazer matrícula', cartoes: ['Aulas', 'Horários', 'WhatsApp'], tema: '#1c1f1d', claro: '#e8e6df' },
+    { nome: 'Clínica Modelo', botao: 'Agendar consulta', cartoes: ['Serviços', 'Horários', 'WhatsApp'], tema: '#3b594b', claro: '#e9ece4' },
   ];
+  // O que aparece na barra da janela em cada etapa
+  const ROTULOS = { rascunho: 'etapa 1 · briefing', montando: 'etapa 2 · estrutura', 'no-ar': 'etapa 3 · publicado' };
+  const LEITURA_MS = 6000; // depois de um clique, tempo parado antes de seguir sozinho
+
   const obra = document.querySelector('.obra');
-  if (obra && 'IntersectionObserver' in window) {
+  if (obra) {
     const q = s => obra.querySelector(s);
+    const cartoes = [...obra.querySelectorAll('.b-card em')];
+    // As etapas viram botões aqui: sem JavaScript, o clique não faria nada
+    const botoes = [...obra.querySelectorAll('[data-etapa]')].map(li => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.append(...li.childNodes);
+      b.addEventListener('click', () => escolher(li.dataset.etapa));
+      li.append(b);
+      return [li.dataset.etapa, b];
+    });
+    const irPara = fase => {
+      obra.dataset.fase = fase;
+      q('.etapa-rotulo').textContent = ROTULOS[fase];
+      for (const [etapa, b] of botoes) b.setAttribute('aria-pressed', String(etapa === fase));
+    };
     const trocarNegocio = n => {
       obra.style.setProperty('--tema', n.tema); obra.style.setProperty('--tema-claro', n.claro);
-      q('.b-tit').textContent = n.nome; q('.b-btn').textContent = n.botao; q('.endereco').textContent = n.exemplo;
+      q('.b-tit').textContent = n.nome; q('.b-btn').textContent = n.botao;
+      cartoes.forEach((c, i) => { c.textContent = n.cartoes[i]; });
     };
     // Cada passo: o que fazer e quanto esperar até o próximo (ms)
     const passos = NEGOCIOS.flatMap(n => [
-      [() => { obra.dataset.fase = 'rascunho'; }, 550],
+      [() => irPara('rascunho'), 550],
       [() => trocarNegocio(n), 1450],                     // só troca depois que o site antigo virou rascunho
-      [() => { obra.dataset.fase = 'montando'; }, 1600],
-      [() => { obra.dataset.fase = 'no-ar'; }, 3400],
+      [() => irPara('montando'), 1600],
+      [() => irPara('no-ar'), 3400],
     ]);
+    const POR_NEGOCIO = passos.length / NEGOCIOS.length;
     let i = 0, timer = null;
     const proximo = () => {
-      if (i >= passos.length) { observador.disconnect(); return; }
+      if (i >= passos.length) return;
       const [fazer, espera] = passos[i++];
       fazer();
       timer = setTimeout(proximo, espera);
     };
-    // Só roda enquanto está na tela
-    const observador = new IntersectionObserver(([e]) => {
+    // Clique: mostra a etapa do negócio que está na tela e, depois de um tempo, segue dali
+    function escolher(fase) {
       clearTimeout(timer);
-      if (e.isIntersecting) timer = setTimeout(proximo, 1500);
-    });
-    observador.observe(obra);
+      irPara(fase);
+      if (calmo) return;
+      if (i > 0) i = Math.floor((i - 1) / POR_NEGOCIO) * POR_NEGOCIO + { rascunho: 1, montando: 3, 'no-ar': 4 }[fase];
+      timer = setTimeout(proximo, LEITURA_MS);
+    }
+    irPara('no-ar');
+    // Só roda enquanto está na tela
+    if (!calmo && 'IntersectionObserver' in window) {
+      new IntersectionObserver(avisos => {
+        clearTimeout(timer);
+        if (avisos.at(-1).isIntersecting) timer = setTimeout(proximo, 1500);
+      }).observe(obra);
+    }
   }
 
+  if (calmo) return;
   if (!window.gsap) return;
 
   // ---- Entrada do topo ----

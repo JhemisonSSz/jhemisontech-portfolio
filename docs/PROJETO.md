@@ -113,9 +113,9 @@ Todo card tem o link "Pedir algo parecido", que abre o WhatsApp, um print de com
 
 - **`pagina.js`**: controla as abas dos cards, amplia prints em um `<dialog>` (também pelo teclado, com Enter ou Espaço) e encurta as listas de serviços no celular. Se os cards não estiverem no HTML, ele os monta como reserva.
 - **`movimento.js`**: usa `IntersectionObserver` para mostrar os blocos ao rolar, com 70 ms entre itens do mesmo grupo.
-- **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. A barra da janela descreve o exemplo e não mostra endereço. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
+- **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. A barra da janela mostra a etapa atual e os três cartões mudam com o negócio. As etapas são clicáveis: a escolhida fica 6 segundos e o ciclo segue dali; com "reduzir movimento", só trocam no clique. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
 
-**Quando algo falta:** sem JavaScript, o conteúdo aparece completo. Sem o GSAP, só a linha do "Como funciona" não aparece; a entrada do topo fica por conta do CSS. Com "reduzir movimento" ligado no aparelho, `movimento.js` e `vitrine.js` não animam nada.
+**Quando algo falta:** sem JavaScript, o conteúdo aparece completo. Sem o GSAP, só a linha do "Como funciona" não aparece; a entrada do topo fica por conta do CSS. Com "reduzir movimento" ligado no aparelho, `movimento.js` e `vitrine.js` não animam nada sozinhos.
 
 ## 6. Visual
 
@@ -168,7 +168,7 @@ Para ver a página, abra `public/index.html` com o Live Server do VS Code. Com d
 | `conteudo.test.js` | 17 | HTML em dia, marcadores, seções, textos, ausência de preços, links externos, escape, SEO |
 | `dados.test.js` | 9 | Contatos, links do WhatsApp, campos dos projetos, existência dos prints |
 | `movimento.test.js` | 4 | Conteúdo visível sem JavaScript, "reduzir movimento" |
-| `noite.test.js` | 10 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo, imagem de prévia |
+| `noite.test.js` | 11 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo, imagem de prévia |
 | `planos.test.js` | 5 | Quantidade e ordem dos itens de cada seção |
 
 Vários testes fixam textos e quantidades. Se você mudar um deles de propósito, atualize também o teste. Eles leem os arquivos, mas não abrem um navegador: confira o visual e as animações à mão.

@@ -35,17 +35,19 @@ test("contraste: textos e botões passam no nível AA (4,5:1)", () => {
 
 test("topo: texto à esquerda e o site se montando à direita (sem print e sem números)", () => {
   assert.match(html, /<section id="topo" class="topo topo-novo">/);
-  assert.match(html, /<div class="obra" data-fase="no-ar" aria-hidden="true">/);
+  assert.match(html, /<div class="obra" data-fase="no-ar">/);
   const topo = html.slice(html.indexOf('id="topo"'), html.indexOf('id="projetos"'));
   assert.ok(!/<img/.test(topo));
   assert.ok(!html.includes("data-contar"));
   assert.ok(topo.includes("<!-- gerar:topo-cta -->"), "o gerador continua mandando nos botões do topo");
 });
 
-test("projetos: grade de duas colunas no computador e uma no celular", () => {
-  assert.match(estilo, /\.projetos \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(estilo, /@media \(min-width: 900px\) \{ \.projetos \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/);
-  assert.ok(!/trilho|carrossel/.test(estilo + noite + vitrine + html), "nada corta os cards nem rola para o lado");
+test("projetos: grade de duas colunas no computador e, abaixo de 900 px, cards lado a lado que encaixam ao deslizar", () => {
+  assert.match(estilo, /\.projetos \{ display: grid;[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  const celular = estilo.match(/@media \(max-width: 899\.98px\) \{[\s\S]*?\n\}/)[0];
+  assert.match(celular, /display: flex;[^}]*overflow-x: auto; scroll-snap-type: x mandatory/);
+  assert.match(celular, /\.projeto \{ flex: 0 0 min\(86%, 420px\); scroll-snap-align: start; \}/);
+  assert.ok(!existsSync(url("js/carrossel.js")), "a rolagem é a do navegador, sem JavaScript");
 });
 
 test("botão flutuante do WhatsApp: só em telas pequenas", () => {
@@ -65,16 +67,25 @@ test("estilos e scripts ligados, com versões fixas", () => {
 
 test("animações: sem efeitos de vitrine, desligam com 'reduzir movimento' e o topo não anima duas vezes", () => {
   assert.ok(!/pointermove|quickTo|data-contar|palavra|--mx/.test(vitrine));
-  assert.match(vitrine, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+  assert.match(vitrine, /if \(calmo\) return;\s*if \(!window\.gsap\) return;/);
   assert.match(vitrine, /if \(!window\.gsap\) return;/);
   assert.match(vitrine, /classList\.add\('com-gsap'\)/);
   assert.match(noite, /\.topo-novo\.com-gsap > \*\s*\{ animation: none; \}/);
 });
 
-test("negócios de exemplo: a janela mostra só a descrição, sem endereço inventado", () => {
-  const exemplos = [...vitrine.matchAll(/exemplo: '([^']+)'/g)].map(m => m[1]);
-  assert.equal(exemplos.length, 4);
-  for (const s of [...exemplos, html.match(/class="endereco">([^<]+)</)[1]]) assert.match(s, /^Exemplo de [^.\/]+$/);
+test("obra: o rótulo acompanha a etapa, os cartões têm nome e não há endereço inventado", () => {
+  for (const r of ["etapa 1 · briefing", "etapa 2 · estrutura", "etapa 3 · publicado"]) assert.ok(vitrine.includes(`'${r}'`), r);
+  assert.match(html, /class="etapa-rotulo">etapa 3 · publicado</);
+  const cartoes = [...vitrine.matchAll(/cartoes: \[([^\]]+)\]/g)].map(m => m[1].split(",").length);
+  assert.deepEqual(cartoes, [3, 3, 3, 3]);
+  assert.deepEqual([...html.matchAll(/b-card"><em>([^<]+)</g)].map(m => m[1]), ["Serviços", "Horários", "WhatsApp"]);
+  assert.ok(!/\.exemplo|\.com/.test(vitrine));
+});
+
+test("obra: etapas clicáveis; com 'reduzir movimento' trocam só no clique", () => {
+  assert.match(vitrine, /createElement\('button'\)[\s\S]*aria-pressed/);
+  assert.match(vitrine, /if \(!calmo && 'IntersectionObserver' in window\)/);
+  assert.match(html, /<div class="janela" aria-hidden="true">/, "o desenho fica fora do leitor de tela; as etapas, não");
 });
 
 test("logo leve: SVG de até 4 KB, no cabeçalho e no favicon", () => {
