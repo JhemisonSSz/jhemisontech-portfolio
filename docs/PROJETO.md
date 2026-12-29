@@ -113,7 +113,7 @@ Todo card tem o link "Pedir algo parecido", que abre o WhatsApp, um print de com
 ## 5. JavaScript
 
 - **`pagina.js`**: controla as abas dos cards, amplia prints em um `<dialog>` (também pelo teclado, com Enter ou Espaço) e encurta as listas de serviços no celular. Se os cards não estiverem no HTML, ele os monta como reserva.
-- **`carrossel.js`**: mostra os projetos lado a lado e troca sozinho a cada 3 segundos, voltando ao começo depois do último. Espera com o mouse ou o dedo em cima, foco do teclado, print ampliado ou a seção fora da tela. Os traços embaixo mostram a posição e levam a um projeto quando clicados. Sem JavaScript, ou com "reduzir movimento", os projetos aparecem em grade.
+- **`carrossel.js`**: mostra os projetos lado a lado, girando sem parar, como uma roda: depois do último vem o primeiro, sem emenda (a lista é repetida uma vez, fora do teclado e do leitor de tela). A velocidade é a `VELOCIDADE`, em pixels por segundo. Para com o mouse ou o dedo em cima, foco do teclado, print ampliado ou a seção fora da tela, e dá para arrastar para os dois lados. Sem JavaScript, ou com "reduzir movimento", os projetos aparecem em grade.
 - **`movimento.js`**: usa `IntersectionObserver` para mostrar os blocos ao rolar, com 70 ms entre itens do mesmo grupo.
 - **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
 

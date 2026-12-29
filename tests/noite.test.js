@@ -48,13 +48,14 @@ test("projetos sem JavaScript: grade de duas colunas no computador e uma no celu
   assert.ok(!/trilho/.test(estilo + noite + vitrine));
 });
 
-test("carrossel: anda sozinho, espera quem está lendo e vira grade com 'reduzir movimento'", () => {
+test("carrossel: gira sem parar, espera quem está lendo e vira grade com 'reduzir movimento'", () => {
   const js = ler("js/carrossel.js");
   assert.ok(html.includes('<script type="module" src="js/carrossel.js"></script>'));
-  assert.ok(!html.includes("carrossel-marcas"), "os traços são postos pelo JavaScript: sem ele não serviriam para nada");
-  for (const t of ["pointerenter", "touchstart", "touchend", ":focus-within", "document.hidden", "zoom?.open"]) assert.ok(js.includes(t), t);
+  assert.match(js, /cloneNode\(true\)[\s\S]*"aria-hidden", "true"[\s\S]*tabIndex = -1/, "a volta repetida fica fora do teclado e do leitor de tela");
+  for (const t of ["pointerenter", "touchstart", "touchend", ":focus-visible", "document.hidden", "zoom?.open"]) assert.ok(js.includes(t), t);
   assert.match(js, /prefers-reduced-motion: reduce[\s\S]*!calmo/);
-  assert.match(estilo, /\.projetos\.carrossel \{[^}]*scroll-snap-type: x mandatory/);
+  assert.match(estilo, /\.projetos\.carrossel \{[^}]*overflow-x: auto/);
+  assert.ok(!/scroll-snap/.test(estilo), "o encaixe brigaria com o giro contínuo");
 });
 
 test("botão flutuante do WhatsApp: só em telas pequenas", () => {

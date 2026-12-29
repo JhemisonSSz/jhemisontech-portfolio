@@ -1,63 +1,77 @@
-// carrossel.js — Põe os projetos lado a lado e passa de um para o outro sozinho.
-// A rolagem é a do navegador: dá para arrastar com o dedo ou rolar para o lado. Os traços embaixo mostram a posição
-// e levam a um projeto quando clicados.
-// Espera enquanto a pessoa lê: mouse em cima, dedo na lista, foco do teclado, print ampliado, fora da tela ou outra aba.
+// carrossel.js — Põe os projetos lado a lado, girando devagar e sem parar, como uma roda.
+// A lista é repetida uma vez: quando a primeira volta termina, a posição recua uma volta inteira e, como o desenho é
+// o mesmo, a emenda não aparece. A rolagem é a do navegador: dá para arrastar com o dedo para os dois lados.
+// Para enquanto a pessoa lê: mouse em cima, dedo na lista, foco do teclado, print ampliado, fora da tela ou outra aba.
 // Sem JavaScript, ou com "reduzir movimento", os projetos ficam em grade, todos à mostra.
-const TEMPO_MS = 3000;
+const VELOCIDADE = 60;     // pixels por segundo (60 = 1 pixel por quadro na maioria das telas, o mais liso)
+const ESPERA_MS = 400;     // depois de um arrasto, espera a rolagem da pessoa terminar
 
 function iniciar(lista) {
   const cards = [...lista.querySelectorAll(".projeto")];
-  if (cards.length < 2) return;
+  if (cards.length < 3) return;
   const zoom = document.querySelector("#zoom");
-  let naTela = false, mouse = false, dedo = false, timer = null;
+  let naTela = false, mouse = false, dedo = false;
+  let pos = 0, velocidade = 0, antes = 0, esperarAte = 0, quadro = null;
 
-  lista.classList.add("carrossel");
-  const marcas = document.createElement("div");
-  marcas.className = "carrossel-marcas";
-  const tracos = cards.map((card, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Ver projeto ${i + 1} de ${cards.length}: ${card.querySelector("h3").textContent}`);
-    b.addEventListener("click", () => { irPara(i * passo()); agendar(); });
-    marcas.append(b);
-    return b;
+  // A segunda volta é só para os olhos: fica fora do teclado e do leitor de tela. Os cliques nela funcionam.
+  const copias = cards.map((card) => {
+    const copia = card.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("a, button, [tabindex]").forEach((el) => { el.tabIndex = -1; });
+    return copia;
   });
-  lista.after(marcas);
+  lista.append(...copias);
+  lista.classList.add("carrossel");
 
-  // ---- Posição ----
-  const passo = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const fim = () => lista.scrollWidth - lista.clientWidth;
-  const noFim = () => lista.scrollLeft >= fim() - 4;
-  const irPara = (left) => lista.scrollTo({ left: Math.min(left, fim()), behavior: "smooth" });
-  const avancar = () => irPara(noFim() ? 0 : (Math.round(lista.scrollLeft / passo()) + 1) * passo());
-  function marcar() {
-    const visiveis = Math.max(1, Math.floor((lista.clientWidth + 40) / passo()));
-    const primeiro = noFim() ? cards.length - visiveis : Math.round(lista.scrollLeft / passo());
-    tracos.forEach((b, i) => b.classList.toggle("ativa", i >= primeiro && i < primeiro + visiveis));
+  // Mantém a posição entre 1 e uma volta + 1, para sempre haver projeto dos dois lados
+  const volta = () => copias[0].offsetLeft - cards[0].offsetLeft;
+  function dentroDaVolta(x) {
+    const v = volta();
+    return x < 1 ? x + v : x >= v + 1 ? x - v : x;
   }
 
-  // ---- Tempo ----
-  const livre = () => naTela && !document.hidden && !zoom?.open && !lista.matches(":focus-within") && !mouse && !dedo;
-  function agendar() {
-    clearTimeout(timer);
-    if (livre()) timer = setTimeout(() => { if (livre()) avancar(); agendar(); }, TEMPO_MS);
+  const lendo = () => mouse || dedo || zoom?.open || lista.querySelector(":focus-visible") !== null;
+  function girar(agora) {
+    const dt = Math.min((agora - antes) / 1000, 0.05);
+    antes = agora;
+    if (dedo || agora < esperarAte) velocidade = 0;
+    else velocidade += ((lendo() ? 0 : VELOCIDADE) - velocidade) * Math.min(1, dt * 8); // freia e arranca de leve
+    if (velocidade > 0.5) {
+      pos = dentroDaVolta(pos + velocidade * dt);
+      lista.scrollLeft = pos;
+    }
+    quadro = requestAnimationFrame(girar);
+  }
+  function ligar() {
+    cancelAnimationFrame(quadro);
+    velocidade = 0;
+    antes = performance.now();
+    if (naTela && !document.hidden) quadro = requestAnimationFrame(girar);
   }
 
-  lista.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { mouse = true; agendar(); } });
-  lista.addEventListener("pointerleave", () => { mouse = false; agendar(); });
+  // Rolagem feita pela pessoa (dedo, touchpad ou teclado): o giro continua de onde ela deixou
+  lista.addEventListener("scroll", () => {
+    if (Math.abs(lista.scrollLeft - pos) < 2) return;
+    pos = dentroDaVolta(lista.scrollLeft);
+    if (Math.abs(lista.scrollLeft - pos) > 2) lista.scrollLeft = pos;
+    esperarAte = performance.now() + ESPERA_MS;
+  }, { passive: true });
+
+  lista.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") mouse = true; });
+  lista.addEventListener("pointerleave", () => { mouse = false; });
   // Eventos de toque, e não de ponteiro: o "pointercancel" chega assim que a lista rola, com o dedo ainda nela
   for (const tipo of ["touchstart", "touchend", "touchcancel"]) {
-    lista.addEventListener(tipo, (e) => { dedo = e.targetTouches.length > 0; agendar(); }, { passive: true });
+    lista.addEventListener(tipo, (e) => { dedo = e.touches.length > 0 && tipo !== "touchcancel"; }, { passive: true });
   }
-  lista.addEventListener("focusin", agendar);
-  lista.addEventListener("focusout", () => setTimeout(agendar));
-  lista.addEventListener("scroll", marcar, { passive: true });
-  document.addEventListener("visibilitychange", agendar);
-  zoom?.addEventListener("close", agendar);
-  new ResizeObserver(marcar).observe(lista);
-  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; agendar(); }, { threshold: 0.4 }).observe(lista);
+  document.addEventListener("visibilitychange", ligar);
+  new IntersectionObserver(([e]) => {
+    naTela = e.isIntersecting;
+    // Com a seção à vista, carrega todos os prints: nenhum card entra vazio
+    if (naTela) lista.querySelectorAll("img[loading]").forEach((img) => { img.loading = "eager"; });
+    ligar();
+  }, { threshold: 0.1 }).observe(lista);
 }
 
 const lista = document.querySelector("#lista-projetos");
 const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (lista && !calmo && "IntersectionObserver" in window && "ResizeObserver" in window) iniciar(lista);
+if (lista && !calmo && "IntersectionObserver" in window) iniciar(lista);
