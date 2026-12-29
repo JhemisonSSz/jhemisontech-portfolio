@@ -57,10 +57,6 @@ nav a:hover { color: var(--texto); text-decoration: underline; text-decoration-c
 .projetos.carrossel { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 88%; gap: 16px;
   overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .projetos.carrossel::-webkit-scrollbar { display: none; }
-@media (prefers-reduced-motion: reduce) { /* não gira sozinho: a barra mostra que dá para rolar para o lado */
-  .projetos.carrossel { scrollbar-width: thin; padding-bottom: 12px; }
-  .projetos.carrossel::-webkit-scrollbar { display: block; height: 8px; }
-}
 @media (min-width: 700px) { .projetos.carrossel { gap: 32px; grid-auto-columns: calc((100% - 32px) / 2); } }
 .projeto { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; }
 .print { position: relative; cursor: zoom-in; aspect-ratio: 16 / 10; background: var(--borda); border-bottom: 1px solid var(--borda); overflow: hidden; }

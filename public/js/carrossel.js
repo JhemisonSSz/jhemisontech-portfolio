@@ -2,12 +2,11 @@
 // A lista é repetida uma vez: quando a primeira volta termina, a posição recua uma volta inteira e, como o desenho é
 // o mesmo, a emenda não aparece. A rolagem é a do navegador: dá para arrastar com o dedo para os dois lados.
 // Para enquanto a pessoa lê: mouse em cima, dedo na lista, foco do teclado, print ampliado, fora da tela ou outra aba.
-// Com "reduzir movimento" no aparelho, não gira sozinho: fica lado a lado, para arrastar com o dedo ou pela barra.
+// Gira também com "reduzir movimento": há celulares que mandam esse aviso sem a pessoa ter pedido, e o giro ficava parado.
+// Por isso o giro é lento e sempre para com o toque, o mouse ou o teclado. O resto da página respeita o aviso.
 // Sem JavaScript, os projetos ficam em grade, todos à mostra.
 const VELOCIDADE = 60;     // pixels por segundo (60 = 1 pixel por quadro na maioria das telas, o mais liso)
 const ESPERA_MS = 400;     // depois de um arrasto, espera a rolagem da pessoa terminar
-
-const calmo = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function iniciar(lista) {
   const cards = [...lista.querySelectorAll(".projeto")];
@@ -49,7 +48,7 @@ function iniciar(lista) {
     cancelAnimationFrame(quadro);
     velocidade = 0;
     antes = performance.now();
-    if (naTela && !document.hidden && !calmo.matches) quadro = requestAnimationFrame(girar);
+    if (naTela && !document.hidden) quadro = requestAnimationFrame(girar);
   }
 
   // Rolagem feita pela pessoa (dedo, touchpad ou teclado): o giro continua de onde ela deixou
@@ -67,7 +66,6 @@ function iniciar(lista) {
     lista.addEventListener(tipo, (e) => { dedo = e.touches.length > 0 && tipo !== "touchcancel"; }, { passive: true });
   }
   document.addEventListener("visibilitychange", ligar);
-  calmo.addEventListener("change", ligar);
   new IntersectionObserver((avisos) => {
     naTela = avisos.at(-1).isIntersecting; // o último aviso é o que vale, se chegarem vários juntos
     // Com a seção à vista, carrega todos os prints: nenhum card entra vazio
