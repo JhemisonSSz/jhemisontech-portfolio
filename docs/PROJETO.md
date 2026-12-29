@@ -57,7 +57,6 @@ O conteúdo é gravado no HTML para que o Google e quem está sem JavaScript vej
 │   │   ├── contato.js       contatos e links do WhatsApp
 │   │   ├── conteudo.js      transforma os dados em HTML
 │   │   ├── pagina.js        cliques: abas, print ampliado, "Ver todos"
-│   │   ├── carrossel.js     carrossel dos projetos
 │   │   ├── movimento.js     blocos que aparecem ao rolar
 │   │   └── vitrine.js       site se montando e linha das etapas
 │   └── img/                 logo, foto, imagem de prévia e prints/
@@ -113,9 +112,8 @@ Todo card tem o link "Pedir algo parecido", que abre o WhatsApp, um print de com
 ## 5. JavaScript
 
 - **`pagina.js`**: controla as abas dos cards, amplia prints em um `<dialog>` (também pelo teclado, com Enter ou Espaço) e encurta as listas de serviços no celular. Se os cards não estiverem no HTML, ele os monta como reserva.
-- **`carrossel.js`**: mostra os projetos lado a lado, girando sem parar, como uma roda: depois do último vem o primeiro, sem emenda (a lista é repetida uma vez, fora do teclado e do leitor de tela). A velocidade é a `VELOCIDADE`, em pixels por segundo. Para com o mouse ou o dedo em cima, foco do teclado, print ampliado ou a seção fora da tela, e dá para arrastar para os dois lados. Gira também com "reduzir movimento" (decisão de dezembro de 2026: há celulares que mandam esse aviso sem a pessoa ter pedido); o resto da página respeita o aviso. Sem JavaScript, os projetos aparecem em grade.
 - **`movimento.js`**: usa `IntersectionObserver` para mostrar os blocos ao rolar, com 70 ms entre itens do mesmo grupo.
-- **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
+- **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. A barra da janela descreve o exemplo e não mostra endereço. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
 
 **Quando algo falta:** sem JavaScript, o conteúdo aparece completo. Sem o GSAP, só a linha do "Como funciona" não aparece; a entrada do topo fica por conta do CSS. Com "reduzir movimento" ligado no aparelho, `movimento.js` e `vitrine.js` não animam nada.
 
@@ -135,7 +133,7 @@ O estilo se chama "Editorial Linho Minimalista": bordas finas, muito respiro e n
 | `--acento-botao` | `#b45a38` | Fundo dos botões |
 | `--acento-apoio` | `#3b594b` | Sálvia: selo "Sistema no ar", ícones |
 
-O logo tem uma cor só dele: a luz da lâmpada é ocre, `#d9a441`. No Instagram e em materiais antigos ela ainda pode aparecer azul.
+O logo é o `img/icone-novj.svg`, usado no cabeçalho e no favicon, com o `icone-novj.png` de reserva. Ele tem uma cor só dele: a luz da lâmpada é ocre, `#d9a441`. No Instagram e em materiais antigos ela ainda pode aparecer azul.
 
 O `--acento-botao` existe porque texto branco sobre o terracota exato fica em 4,498:1, logo abaixo do mínimo de 4,5:1. Os testes conferem o contraste das principais combinações.
 
@@ -170,7 +168,7 @@ Para ver a página, abra `public/index.html` com o Live Server do VS Code. Com d
 | `conteudo.test.js` | 17 | HTML em dia, marcadores, seções, textos, ausência de preços, links externos, escape, SEO |
 | `dados.test.js` | 9 | Contatos, links do WhatsApp, campos dos projetos, existência dos prints |
 | `movimento.test.js` | 4 | Conteúdo visível sem JavaScript, "reduzir movimento" |
-| `noite.test.js` | 11 | Paleta, contraste, topo, grade, carrossel, botão flutuante, animações, peso do logo, imagem de prévia |
+| `noite.test.js` | 10 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo, imagem de prévia |
 | `planos.test.js` | 5 | Quantidade e ordem dos itens de cada seção |
 
 Vários testes fixam textos e quantidades. Se você mudar um deles de propósito, atualize também o teste. Eles leem os arquivos, mas não abrem um navegador: confira o visual e as animações à mão.
@@ -222,7 +220,7 @@ O design e o plano em `docs/2026-11-07-*` são registros da primeira versão: no
 
 ## 13. Pontos de atenção
 
-1. **Os prints dos protótipos ainda mostram a marca JTech.** O nome antigo da empresa aparece nas imagens da loja e da barbearia.
+1. **Os prints dos protótipos ainda mostram a marca JTech.** O nome antigo da empresa aparece nas imagens da loja e da barbearia. A do restaurante já foi trocada por uma tela de exemplo sem marca e sem preços, desenhada em `scripts/modelos/restaurante.html`.
 2. **Imagens ficam 7 dias em cache.** Ao trocar uma imagem, use um nome novo se a mudança precisar aparecer logo.
 3. **GSAP e a fonte dos títulos dependem de serviços externos.** Se falharem, a página continua completa.
 4. **O `<body>` tem o atributo `data-task="T003"`**, pedido na especificação para validação. Pode ser removido depois.

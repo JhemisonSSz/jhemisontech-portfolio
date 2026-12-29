@@ -5,19 +5,19 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // ---- Obra: o mesmo processo para quatro tipos de negócio, uma vez cada; depois fica parado no "No ar" ----
-  // Os endereços terminam em ".exemplo", que não existe na internet: nunca apontam para uma empresa de verdade.
+  // Na barra da janela vai só a descrição do exemplo, sem endereço: nenhum domínio inventado pode ser confundido com um real.
   const NEGOCIOS = [
-    { nome: 'Restaurante Modelo', botao: 'Ver cardápio', site: 'restaurante-modelo.exemplo', tema: '#9c4c2f', claro: '#f5e8e0' },
-    { nome: 'Loja Modelo', botao: 'Comprar agora', site: 'loja-modelo.exemplo', tema: '#6b5a2e', claro: '#f1ecdc' },
-    { nome: 'Academia Modelo', botao: 'Fazer matrícula', site: 'academia-modelo.exemplo', tema: '#1c1f1d', claro: '#e8e6df' },
-    { nome: 'Clínica Modelo', botao: 'Agendar consulta', site: 'clinica-modelo.exemplo', tema: '#3b594b', claro: '#e9ece4' },
+    { nome: 'Restaurante Modelo', botao: 'Ver cardápio', exemplo: 'Exemplo de site para restaurante', tema: '#9c4c2f', claro: '#f5e8e0' },
+    { nome: 'Loja Modelo', botao: 'Comprar agora', exemplo: 'Exemplo de loja virtual', tema: '#6b5a2e', claro: '#f1ecdc' },
+    { nome: 'Academia Modelo', botao: 'Fazer matrícula', exemplo: 'Exemplo de site para academia', tema: '#1c1f1d', claro: '#e8e6df' },
+    { nome: 'Clínica Modelo', botao: 'Agendar consulta', exemplo: 'Exemplo de site para clínica', tema: '#3b594b', claro: '#e9ece4' },
   ];
   const obra = document.querySelector('.obra');
   if (obra && 'IntersectionObserver' in window) {
     const q = s => obra.querySelector(s);
     const trocarNegocio = n => {
       obra.style.setProperty('--tema', n.tema); obra.style.setProperty('--tema-claro', n.claro);
-      q('.b-tit').textContent = n.nome; q('.b-btn').textContent = n.botao; q('.endereco').textContent = n.site;
+      q('.b-tit').textContent = n.nome; q('.b-btn').textContent = n.botao; q('.endereco').textContent = n.exemplo;
     };
     // Cada passo: o que fazer e quanto esperar até o próximo (ms)
     const passos = NEGOCIOS.flatMap(n => [

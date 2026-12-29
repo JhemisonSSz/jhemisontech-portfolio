@@ -21,10 +21,9 @@ public/
   js/conteudo.js    monta o HTML de cada seção a partir desses dados (usado por `npm run gerar`)
   js/contato.js     WhatsApp, Instagram e e-mail
   js/pagina.js      print ampliado, "Ver todos" no celular e abas do painel
-  js/carrossel.js   carrossel dos projetos
   js/movimento.js   blocos que aparecem de leve ao rolar
   js/vitrine.js     o site se montando no topo e a linha do "Como funciona"
-  img/logo-novj.png  logo (lâmpada + cérebro, com a luz em ocre)
+  img/icone-novj.svg  logo e favicon (lâmpada + cérebro, com a luz em ocre); o .png é a reserva do favicon
   img/previa-linho.jpg  imagem da prévia quando o link é enviado no WhatsApp
   img/prints/       prints dos sites: {id}-pc.jpg e {id}-cel.jpg
 scripts/gerar.mjs   grava o HTML no index.html (para o Google e quem está sem JavaScript)
@@ -37,10 +36,8 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
 - **Cores:** fundo linho, cards marfim, texto grafite, terracota nos botões e sálvia no selo "Sistema no ar". Sem
   sombras nem brilhos. Os valores ficam no começo do `estilo.css`.
 - **Topo:** à direita, um site desenhado em HTML passa por **Conversa → Montagem → No ar**, uma vez para cada negócio
-  da lista `NEGOCIOS` (`js/vitrine.js`), e para. Os endereços terminam em `.exemplo`, para nunca serem de uma empresa real.
-- **Projetos:** carrossel que gira sem parar, como uma roda, sem emenda (`VELOCIDADE`, em pixels por segundo, no
-  `js/carrossel.js`): dois cards por vez a partir de 700 px, um no celular. Para com o mouse ou o dedo em cima.
-  Gira também com "reduzir movimento", porque há celulares que mandam esse aviso sem a pessoa ter pedido.
+  da lista `NEGOCIOS` (`js/vitrine.js`), e para. A barra da janela mostra só "Exemplo de…", sem endereço.
+- **Projetos:** grade de 2 colunas a partir de 900 px e de 1 coluna abaixo disso.
   A ordem é a do `projetos.js`: Agendanov, sites, sistemas sob medida e lojas online.
 - **Botão flutuante do WhatsApp:** só até 600 px de largura.
 - **GSAP e ScrollTrigger** vêm do cdnjs com versão fixa (3.12.5). A rolagem é a do navegador.
@@ -52,6 +49,7 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
 2. Gere os prints:
    - `img/prints/<id>-pc.jpg`: 1280×800, a tela do computador;
    - `img/prints/<id>-cel.jpg`: 390×844, a tela do celular.
+   - A tela do Restaurante Modelo é um exemplo desenhado em `scripts/modelos/restaurante.html` (`restaurante-pc.jpg` e `restaurante-cel.jpg`).
 
    O Claude tem um script que tira os dois automaticamente. Se for tirar à mão, use a primeira tela do site, sem rolar.
 3. Em `public/js/projetos.js`, copie um bloco e troque `id`, `titulo` (pelo tipo de negócio do cliente), `nome` (nome da demonstração), `frase` (o benefício), `etiquetas` (3 ou 4) e `mensagem`. Use `url` e `rotulo: "Sistema no ar"` só se o sistema estiver publicado; sem eles, o card aparece como "Protótipo".

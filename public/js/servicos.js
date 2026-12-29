@@ -19,7 +19,7 @@ export const SERVICOS = [
     titulo: "Sites para colocar seu negócio na internet",
     texto: "Tenha um site com os serviços, preços, fotos, horários e formas de contato da sua empresa. O cliente encontra as informações com facilidade e pode falar com você pelo WhatsApp ou realizar um agendamento online.",
     listaTitulo: "Recursos possíveis",
-    itens: ["Apresentação dos serviços", "Preços", "Fotos", "Horários de funcionamento", "Localização", "Botão para WhatsApp",
+    itens: ["Apresentação dos serviços", "Fotos", "Horários de funcionamento", "Localização", "Botão para WhatsApp",
       "Formulário de contato", "Agenda online", "Integração com redes sociais", "Estrutura preparada para mecanismos de busca", "Layout adaptado para celular"],
     publico: "Salões, barbearias, manicures, clínicas, profissionais autônomos, prestadores de serviço e pequenas empresas locais.",
     cta: "Falar sobre um site",

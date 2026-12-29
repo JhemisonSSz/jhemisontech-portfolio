@@ -2,12 +2,13 @@
    O nome é do visual antigo ("Noite e céu"); as cores agora são as do estilo.css. */
 
 /* ---- Topo ---- */
-.topo-novo { max-width: 1120px; margin: 0 auto; padding: 64px 20px 96px; display: grid; gap: 56px; align-items: center; }
+/* Tamanhos pensados para os dois botões caberem sem rolar em telas baixas (1280x720 e 1366x768, já sem a barra do navegador) */
+.topo-novo { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; display: grid; gap: 48px; align-items: center; }
 @media (min-width: 960px) { .topo-novo { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
 @media (max-width: 600px) { .topo-novo { padding: 32px 20px 64px; } }
-.topo-novo h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; }
-.topo-novo .para-quem { margin-top: 24px; font-size: 1.2rem; max-width: 46ch; }
-.topo-novo .sub { margin: 12px 0 32px; }
+.topo-novo h1 { font-size: clamp(2.2rem, 4.6vw, 3.35rem); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; }
+.topo-novo .para-quem { margin-top: 20px; font-size: 1.15rem; max-width: 46ch; }
+.topo-novo .sub { margin: 10px 0 26px; }
 .topo-novo.com-gsap > * { animation: none; }
 
 /* ---- Obra: um site se montando sozinho (desenhado em HTML, sem prints) ---- */

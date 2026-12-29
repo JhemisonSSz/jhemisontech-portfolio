@@ -55,7 +55,7 @@ test("sete seções na ordem: topo, projetos, serviços, como funciona, pergunta
 
 test("serviços no celular: listas longas com botão 'Ver todos', escondido sem JavaScript", () => {
   const botoes = [...html.matchAll(/<button type="button" class="ver-todos" hidden>([^<]+)<\/button>/g)].map((m) => m[1]);
-  assert.deepEqual(botoes, ["Ver todos os recursos (+6)", "Ver todos os recursos (+10)", "Ver todos os exemplos (+2)",
+  assert.deepEqual(botoes, ["Ver todos os recursos (+5)", "Ver todos os recursos (+10)", "Ver todos os exemplos (+2)",
     "Ver todos os recursos (+2)", "Ver todos os recursos (+5)"]);
   const css = readFileSync(fileURLToPath(new URL("../public/css/estilo.css", import.meta.url)), "utf8");
   assert.match(css, /\.lista-curta \.inclui li:nth-child\(n\+6\)/, "esconde a partir do 6º item");
@@ -91,7 +91,8 @@ test("serviços: os cinco do documento, cada um com título, lista e o botão pr
     assert.ok(html.includes(`<h3>${titulo}</h3>`), titulo);
   }
   for (const cta of SERVICOS.map((x) => x.cta)) assert.ok(s.includes(cta), cta);
-  assert.equal(SERVICOS[0].itens.length, 11);
+  assert.equal(SERVICOS[0].itens.length, 10);
+  assert.ok(!SERVICOS[0].itens.includes("Preços"), "a página não mostra valores");
   assert.equal(SERVICOS[1].itens.length, 15);
   assert.deepEqual(SERVICOS[2].grupos.map((g) => g.nome), ["Barbearias e salões", "Academias", "Lanchonetes e restaurantes"]);
   assert.equal(SERVICOS[3].itens.length, 7);

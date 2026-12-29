@@ -29,7 +29,7 @@ test("quem pediu 'reduzir movimento' vê tudo parado", () => {
 });
 
 test("revela os blocos principais da página", () => {
-  for (const alvo of [".projetos", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta"]) {
+  for (const alvo of [".projeto", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta"]) {
     assert.ok(ALVOS.includes(alvo), alvo);
   }
 });

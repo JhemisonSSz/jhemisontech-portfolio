@@ -54,7 +54,7 @@ export const PROJETOS = [
     etiquetas: ["Cardápio", "Pedido pelo WhatsApp", "Painel do dono"],
     convite: "Pedir algo parecido",
     mensagem: "Olá, Jhemison! Vi o protótipo de cardápio digital no seu portfólio e queria tirar algumas dúvidas sobre valores e prazos.",
-    prints: prints("espetaria"),
+    prints: prints("restaurante"), // tela de exemplo, feita em scripts/modelos/restaurante.html,
     painel: [], // sem prints do painel administrativo (ficam fora do site)
   },
   {

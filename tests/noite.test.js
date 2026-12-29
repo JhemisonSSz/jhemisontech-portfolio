@@ -42,20 +42,10 @@ test("topo: texto à esquerda e o site se montando à direita (sem print e sem n
   assert.ok(topo.includes("<!-- gerar:topo-cta -->"), "o gerador continua mandando nos botões do topo");
 });
 
-test("projetos sem JavaScript: grade de duas colunas no computador e uma no celular", () => {
+test("projetos: grade de duas colunas no computador e uma no celular", () => {
   assert.match(estilo, /\.projetos \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(estilo, /@media \(min-width: 900px\) \{ \.projetos \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/);
-  assert.ok(!/trilho/.test(estilo + noite + vitrine));
-});
-
-test("carrossel: gira sem parar, espera quem está lendo e gira em todo aparelho", () => {
-  const js = ler("js/carrossel.js");
-  assert.ok(html.includes('<script type="module" src="js/carrossel.js"></script>'));
-  assert.match(js, /cloneNode\(true\)[\s\S]*"aria-hidden", "true"[\s\S]*tabIndex = -1/, "a volta repetida fica fora do teclado e do leitor de tela");
-  for (const t of ["pointerenter", "touchstart", "touchend", ":focus-visible", "document.hidden", "zoom?.open"]) assert.ok(js.includes(t), t);
-  assert.ok(!/matchMedia/.test(js), "gira em todo aparelho: alguns celulares pedem menos movimento sem a pessoa ter escolhido");
-  assert.match(estilo, /\.projetos\.carrossel \{[^}]*overflow-x: auto/);
-  assert.ok(!/scroll-snap/.test(estilo), "o encaixe brigaria com o giro contínuo");
+  assert.ok(!/trilho|carrossel/.test(estilo + noite + vitrine + html), "nada corta os cards nem rola para o lado");
 });
 
 test("botão flutuante do WhatsApp: só em telas pequenas", () => {
@@ -81,14 +71,15 @@ test("animações: sem efeitos de vitrine, desligam com 'reduzir movimento' e o 
   assert.match(noite, /\.topo-novo\.com-gsap > \*\s*\{ animation: none; \}/);
 });
 
-test("negócios de exemplo: endereços '.exemplo', que não podem ser de uma empresa real", () => {
-  const sites = [...vitrine.matchAll(/site: '([^']+)'/g)].map(m => m[1]);
-  assert.equal(sites.length, 4);
-  for (const s of [...sites, html.match(/class="endereco">([^<]+)</)[1]]) assert.match(s, /\.exemplo$/);
+test("negócios de exemplo: a janela mostra só a descrição, sem endereço inventado", () => {
+  const exemplos = [...vitrine.matchAll(/exemplo: '([^']+)'/g)].map(m => m[1]);
+  assert.equal(exemplos.length, 4);
+  for (const s of [...exemplos, html.match(/class="endereco">([^<]+)</)[1]]) assert.match(s, /^Exemplo de [^.\/]+$/);
 });
 
-test("logo leve: até 30 KB", () => {
-  assert.ok(statSync(url("img/logo-novj.png")).size <= 30 * 1024);
+test("logo leve: SVG de até 4 KB, no cabeçalho e no favicon", () => {
+  assert.ok(statSync(url("img/icone-novj.svg")).size <= 4 * 1024);
+  assert.equal(html.match(/(?:src|href)="img\/icone-novj\.svg"/g).length, 2);
 });
 
 test("prévia do link: a imagem existe, tem 1200 x 630 e é leve", () => {

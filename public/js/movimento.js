@@ -6,7 +6,7 @@
 // O que aparece ao rolar. Itens irmãos (ex.: os cards de um grid) entram um depois do outro.
 export const ALVOS = [
   ".secao > h2", ".secao > .sub",
-  ".projetos", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta",
+  ".projeto", ".servico", ".passos li", ".contratacao", ".confianca", ".pergunta",
   ".foto-sobre", ".sobre-texto", ".contato .btn-grande", ".contato-item",
 ];
 
