@@ -1,4 +1,5 @@
-// projetos.js — A lista de projetos que aparece no portfólio, na ordem dos cards.
+// projetos.js — A lista de projetos que aparece no portfólio, na ordem dos cards:
+// primeiro o Agendanov, depois os sites, os sistemas sob medida e, por último, as lojas online.
 // Só o Agendanov é um sistema no ar, com link. Os outros são protótipos: mostram só as telas.
 // Para mudar um texto: edite aqui, gere os prints (veja o README) e rode "npm run gerar".
 //
@@ -22,14 +23,38 @@ const prints = (id) => ({ pc: `img/prints/${id}-pc.jpg`, cel: `img/prints/${id}-
 
 export const PROJETOS = [
   {
-    id: "loja",
-    titulo: "Loja Virtual com PDV e Estoque",
-    nome: "Loja Modelo",
-    frase: "Venda pela internet e no balcão em um só lugar. Controle seu estoque automaticamente e deixe o cliente acompanhar o pedido.",
-    etiquetas: ["Catálogo", "Acompanhamento", "PDV", "Estoque"],
+    id: "agendanov",
+    titulo: "Agendamento Online para Qualquer Negócio",
+    rotulo: "Sistema no ar", // produto próprio (SaaS de agendamento), não é protótipo
+    nome: "Agendanov",
+    url: "https://agendanov.web.app/",
+    frase: "Seu cliente marca o horário sozinho e a confirmação chega no seu WhatsApp. Serve para barbearia, salão, manicure, lash e clínica.",
+    etiquetas: ["Agendamento online", "Confirmação no WhatsApp", "Sem horário duplicado", "Painel simples"],
     convite: "Pedir algo parecido",
-    mensagem: "Olá, Jhemison! Vi o protótipo da loja virtual no seu portfólio e gostaria de saber como funciona para o meu negócio.",
-    prints: prints("loja"),
+    mensagem: "Olá, Jhemison! Vi o Agendanov no seu portfólio e tenho interesse em um agendamento online para o meu negócio. Podemos conversar?",
+    prints: prints("agendanov"),
+    painel: [], // o painel pede login e ainda não tem prints próprios para mostrar
+  },
+  {
+    id: "serena",
+    titulo: "Site para Clínicas Odontológicas",
+    nome: "Clínica Modelo",
+    frase: "Apresente sua clínica com um site rápido e transmita confiança. O paciente conhece os serviços e agenda a consulta direto pelo WhatsApp.",
+    etiquetas: ["Site da clínica", "Agendamento pelo WhatsApp", "Mapa de localização", "Rápido no celular"],
+    convite: "Pedir algo parecido",
+    mensagem: "Olá, Jhemison! Vi o protótipo de site no seu portfólio e tenho interesse em um site assim para a minha clínica. Podemos conversar?",
+    prints: prints("serena"),
+    painel: [], // site institucional: não tem painel
+  },
+  {
+    id: "espetaria",
+    titulo: "Cardápio Digital com Pedido pelo WhatsApp",
+    nome: "Restaurante Modelo",
+    frase: "Receba pedidos organizados direto no WhatsApp, sem pagar taxas de aplicativos e com painel fácil para atualizar preços.",
+    etiquetas: ["Cardápio", "Pedido pelo WhatsApp", "Painel do dono"],
+    convite: "Pedir algo parecido",
+    mensagem: "Olá, Jhemison! Vi o protótipo de cardápio digital no seu portfólio e queria tirar algumas dúvidas sobre valores e prazos.",
+    prints: prints("espetaria"),
     painel: [], // sem prints do painel administrativo (ficam fora do site)
   },
   {
@@ -44,19 +69,6 @@ export const PROJETOS = [
     painel: [], // sem prints do painel administrativo (ficam fora do site)
   },
   {
-    id: "agendanov",
-    titulo: "Agendamento Online para Qualquer Negócio",
-    rotulo: "Sistema no ar", // produto próprio (SaaS de agendamento), não é protótipo
-    nome: "Agendanov",
-    url: "https://agendanov.web.app/",
-    frase: "Seu cliente marca o horário sozinho e a confirmação chega no seu WhatsApp. Serve para barbearia, salão, manicure, lash e clínica.",
-    etiquetas: ["Agendamento online", "Confirmação no WhatsApp", "Sem horário duplicado", "Painel simples"],
-    convite: "Pedir algo parecido",
-    mensagem: "Olá, Jhemison! Vi o Agendanov no seu portfólio e tenho interesse em um agendamento online para o meu negócio. Podemos conversar?",
-    prints: prints("agendanov"),
-    painel: [], // o painel pede login e ainda não tem prints próprios para mostrar
-  },
-  {
     id: "volt",
     titulo: "Sistema para Academias",
     nome: "Academia Modelo",
@@ -68,25 +80,14 @@ export const PROJETOS = [
     painel: [], // sem prints do painel administrativo (ficam fora do site)
   },
   {
-    id: "espetaria",
-    titulo: "Cardápio Digital com Pedido pelo WhatsApp",
-    nome: "Restaurante Modelo",
-    frase: "Receba pedidos organizados direto no WhatsApp, sem pagar taxas de aplicativos e com painel fácil para atualizar preços.",
-    etiquetas: ["Cardápio", "Pedido pelo WhatsApp", "Painel do dono"],
+    id: "loja",
+    titulo: "Loja Virtual com PDV e Estoque",
+    nome: "Loja Modelo",
+    frase: "Venda pela internet e no balcão em um só lugar. Controle seu estoque automaticamente e deixe o cliente acompanhar o pedido.",
+    etiquetas: ["Catálogo", "Acompanhamento", "PDV", "Estoque"],
     convite: "Pedir algo parecido",
-    mensagem: "Olá, Jhemison! Vi o protótipo de cardápio digital no seu portfólio e queria tirar algumas dúvidas sobre valores e prazos.",
-    prints: prints("espetaria"),
+    mensagem: "Olá, Jhemison! Vi o protótipo da loja virtual no seu portfólio e gostaria de saber como funciona para o meu negócio.",
+    prints: prints("loja"),
     painel: [], // sem prints do painel administrativo (ficam fora do site)
-  },
-  {
-    id: "serena",
-    titulo: "Site para Clínicas Odontológicas",
-    nome: "Clínica Modelo",
-    frase: "Apresente sua clínica com um site rápido e transmita confiança. O paciente conhece os serviços e agenda a consulta direto pelo WhatsApp.",
-    etiquetas: ["Site da clínica", "Agendamento pelo WhatsApp", "Mapa de localização", "Rápido no celular"],
-    convite: "Pedir algo parecido",
-    mensagem: "Olá, Jhemison! Vi o protótipo de site no seu portfólio e tenho interesse em um site assim para a minha clínica. Podemos conversar?",
-    prints: prints("serena"),
-    painel: [], // site institucional: não tem painel
   },
 ];

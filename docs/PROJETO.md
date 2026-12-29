@@ -16,7 +16,7 @@ Retrato do projeto em 28/12/2026, com a página de sete seções e o visual "Edi
 | Fonte dos títulos | Bricolage Grotesque, pelo Google Fonts; o resto usa a fonte do sistema |
 | Hospedagem | Firebase Hosting: projeto `novjdigital`, site `novj` |
 | Código | `JhemisonSSz/jhemisontech-portfolio`, no GitHub |
-| Testes | 45, com o executor nativo do Node |
+| Testes | 46, com o executor nativo do Node |
 
 ## 2. Como o projeto funciona
 
@@ -57,6 +57,7 @@ O conteúdo é gravado no HTML para que o Google e quem está sem JavaScript vej
 │   │   ├── contato.js       contatos e links do WhatsApp
 │   │   ├── conteudo.js      transforma os dados em HTML
 │   │   ├── pagina.js        cliques: abas, print ampliado, "Ver todos"
+│   │   ├── carrossel.js     carrossel dos projetos
 │   │   ├── movimento.js     blocos que aparecem ao rolar
 │   │   └── vitrine.js       site se montando e linha das etapas
 │   └── img/                 logo, foto, imagem de prévia e prints/
@@ -100,18 +101,19 @@ A página não mostra preços, por decisão de projeto: cada botão abre o Whats
 
 | `id` | Título | Nome | Tipo | Link |
 |---|---|---|---|---|
-| `loja` | Loja Virtual com PDV e Estoque | Loja Modelo | Protótipo | não |
-| `barbearia` | Sistema para Barbearias e Salões | Barbearia Modelo | Protótipo | não |
 | `agendanov` | Agendamento Online para Qualquer Negócio | Agendanov | Sistema no ar | https://agendanov.web.app/ |
-| `volt` | Sistema para Academias | Academia Modelo | Protótipo | não |
-| `espetaria` | Cardápio Digital com Pedido pelo WhatsApp | Restaurante Modelo | Protótipo | não |
 | `serena` | Site para Clínicas Odontológicas | Clínica Modelo | Protótipo | não |
+| `espetaria` | Cardápio Digital com Pedido pelo WhatsApp | Restaurante Modelo | Protótipo | não |
+| `barbearia` | Sistema para Barbearias e Salões | Barbearia Modelo | Protótipo | não |
+| `volt` | Sistema para Academias | Academia Modelo | Protótipo | não |
+| `loja` | Loja Virtual com PDV e Estoque | Loja Modelo | Protótipo | não |
 
 Todo card tem o link "Pedir algo parecido", que abre o WhatsApp, um print de computador e um de celular. O código também aceita prints do painel, em abas "Site | Painel", mas hoje nenhum projeto usa: os campos `painel` estão vazios.
 
 ## 5. JavaScript
 
 - **`pagina.js`**: controla as abas dos cards, amplia prints em um `<dialog>` (também pelo teclado, com Enter ou Espaço) e encurta as listas de serviços no celular. Se os cards não estiverem no HTML, ele os monta como reserva.
+- **`carrossel.js`**: mostra os projetos lado a lado e troca sozinho a cada 6 segundos, voltando ao começo depois do último. Espera com o mouse ou o dedo em cima, foco do teclado, print ampliado ou a seção fora da tela. Os traços embaixo mostram a posição e levam a um projeto quando clicados. Sem JavaScript, ou com "reduzir movimento", os projetos aparecem em grade.
 - **`movimento.js`**: usa `IntersectionObserver` para mostrar os blocos ao rolar, com 70 ms entre itens do mesmo grupo.
 - **`vitrine.js`**: cuida da "obra", o site desenhado em HTML que passa por Conversa → Montagem → No ar, uma vez para cada negócio da lista `NEGOCIOS`. Com o GSAP, faz também a entrada do topo e a linha do "Como funciona".
 
@@ -168,7 +170,7 @@ Para ver a página, abra `public/index.html` com o Live Server do VS Code. Com d
 | `conteudo.test.js` | 17 | HTML em dia, marcadores, seções, textos, ausência de preços, links externos, escape, SEO |
 | `dados.test.js` | 9 | Contatos, links do WhatsApp, campos dos projetos, existência dos prints |
 | `movimento.test.js` | 4 | Conteúdo visível sem JavaScript, "reduzir movimento" |
-| `noite.test.js` | 10 | Paleta, contraste, topo, grade, botão flutuante, animações, peso do logo, imagem de prévia |
+| `noite.test.js` | 11 | Paleta, contraste, topo, grade, carrossel, botão flutuante, animações, peso do logo, imagem de prévia |
 | `planos.test.js` | 5 | Quantidade e ordem dos itens de cada seção |
 
 Vários testes fixam textos e quantidades. Se você mudar um deles de propósito, atualize também o teste. Eles leem os arquivos, mas não abrem um navegador: confira o visual e as animações à mão.

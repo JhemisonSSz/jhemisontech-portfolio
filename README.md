@@ -21,6 +21,7 @@ public/
   js/conteudo.js    monta o HTML de cada seção a partir desses dados (usado por `npm run gerar`)
   js/contato.js     WhatsApp, Instagram e e-mail
   js/pagina.js      print ampliado, "Ver todos" no celular e abas do painel
+  js/carrossel.js   carrossel dos projetos
   js/movimento.js   blocos que aparecem de leve ao rolar
   js/vitrine.js     o site se montando no topo e a linha do "Como funciona"
   img/logo-novj.png  logo (lâmpada + cérebro, com a luz em ocre)
@@ -37,7 +38,9 @@ docs/               documentação detalhada (PROJETO.md), design e plano da pri
   sombras nem brilhos. Os valores ficam no começo do `estilo.css`.
 - **Topo:** à direita, um site desenhado em HTML passa por **Conversa → Montagem → No ar**, uma vez para cada negócio
   da lista `NEGOCIOS` (`js/vitrine.js`), e para. Os endereços terminam em `.exemplo`, para nunca serem de uma empresa real.
-- **Projetos:** duas colunas a partir de 900 px, uma abaixo disso.
+- **Projetos:** carrossel que troca sozinho a cada 6 segundos (`TEMPO_MS`, no `js/carrossel.js`): dois cards por vez a
+  partir de 700 px, um no celular. Espera com o mouse ou o dedo em cima. Os traços embaixo mostram a posição e levam a um projeto.
+  A ordem é a do `projetos.js`: Agendanov, sites, sistemas sob medida e lojas online.
 - **Botão flutuante do WhatsApp:** só até 600 px de largura.
 - **GSAP e ScrollTrigger** vêm do cdnjs com versão fixa (3.12.5). A rolagem é a do navegador.
 - Sem JavaScript, sem o GSAP ou com "reduzir movimento" ligado, a página aparece completa.

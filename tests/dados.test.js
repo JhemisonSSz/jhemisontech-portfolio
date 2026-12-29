@@ -27,10 +27,10 @@ test("mensagens do card citam o protótipo e o que a pessoa quer", () => {
     "Olá! Vi o painel da demonstração Barbearia Modelo no seu portfólio e quero pedir acesso para testar.");
 });
 
-test("seis projetos com nome genérico do segmento, título pelo tipo de sistema e a frase com o benefício", () => {
-  assert.deepEqual(PROJETOS.map((p) => p.id), ["loja", "barbearia", "agendanov", "volt", "espetaria", "serena"]);
-  assert.deepEqual(PROJETOS.map((p) => p.nome), ["Loja Modelo", "Barbearia Modelo", "Agendanov", "Academia Modelo", "Restaurante Modelo", "Clínica Modelo"]);
-  const [loja, barbearia, agendanov, volt, espetaria, serena] = PROJETOS;
+test("seis projetos na ordem (Agendanov, sites, sistemas, lojas), com nome genérico do segmento, título pelo tipo de sistema e a frase com o benefício", () => {
+  assert.deepEqual(PROJETOS.map((p) => p.id), ["agendanov", "serena", "espetaria", "barbearia", "volt", "loja"]);
+  assert.deepEqual(PROJETOS.map((p) => p.nome), ["Agendanov", "Clínica Modelo", "Restaurante Modelo", "Barbearia Modelo", "Academia Modelo", "Loja Modelo"]);
+  const [agendanov, serena, espetaria, barbearia, volt, loja] = PROJETOS;
 
   assert.equal(loja.titulo, "Loja Virtual com PDV e Estoque");
   assert.equal(loja.frase, "Venda pela internet e no balcão em um só lugar. Controle seu estoque automaticamente e deixe o cliente acompanhar o pedido.");

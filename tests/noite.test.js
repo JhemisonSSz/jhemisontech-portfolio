@@ -42,10 +42,19 @@ test("topo: texto à esquerda e o site se montando à direita (sem print e sem n
   assert.ok(topo.includes("<!-- gerar:topo-cta -->"), "o gerador continua mandando nos botões do topo");
 });
 
-test("projetos: duas colunas no computador e uma no celular, sem trilho", () => {
+test("projetos sem JavaScript: grade de duas colunas no computador e uma no celular", () => {
   assert.match(estilo, /\.projetos \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(estilo, /@media \(min-width: 900px\) \{ \.projetos \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \} \}/);
   assert.ok(!/trilho/.test(estilo + noite + vitrine));
+});
+
+test("carrossel: anda sozinho, espera quem está lendo e vira grade com 'reduzir movimento'", () => {
+  const js = ler("js/carrossel.js");
+  assert.ok(html.includes('<script type="module" src="js/carrossel.js"></script>'));
+  assert.ok(!html.includes("carrossel-marcas"), "os traços são postos pelo JavaScript: sem ele não serviriam para nada");
+  for (const t of ["pointerenter", "touchstart", "touchend", ":focus-within", "document.hidden", "zoom?.open"]) assert.ok(js.includes(t), t);
+  assert.match(js, /prefers-reduced-motion: reduce[\s\S]*!calmo/);
+  assert.match(estilo, /\.projetos\.carrossel \{[^}]*scroll-snap-type: x mandatory/);
 });
 
 test("botão flutuante do WhatsApp: só em telas pequenas", () => {
