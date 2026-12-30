@@ -79,7 +79,7 @@ test("projetos: o que está no ar e o que é protótipo aparece no card, sem fal
   assert.equal((p.match(/Pedir algo parecido/g) || []).length, PROJETOS.length - 1);
   assert.equal((html.match(/class="ver-site"/g) || []).length, 1);
   assert.match(html, /class="ver-site"[^>]*>Acessar o Agendanov</);
-  assert.match(html, />Usar no meu negócio</);
+  assert.equal((html.match(/class="zap-projeto"/g) || []).length, PROJETOS.length - 1);
   assert.ok(!/acesso ao painel|Abra e teste|funcionando de verdade/i.test(texto));
   assert.ok(!html.includes("pedir-painel"));
 });

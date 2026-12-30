@@ -107,7 +107,7 @@ A página não mostra preços, por decisão de projeto: cada botão abre o Whats
 | `volt` | Sistema para Academias | Academia Modelo | Protótipo | não |
 | `loja` | Loja Virtual com PDV e Estoque | Loja Modelo | Protótipo | não |
 
-O Agendanov é um produto pronto para o dono do negócio usar: o card tem o botão "Acessar o Agendanov" (abre o sistema) e o link "Usar no meu negócio" (WhatsApp). Os outros cards têm o link "Pedir algo parecido", que abre o WhatsApp. Todos têm um print de computador e um de celular. O código também aceita prints do painel, em abas "Site | Painel", mas hoje nenhum projeto usa: os campos `painel` estão vazios.
+O Agendanov é um produto pronto para o dono do negócio usar: o card tem só o botão "Acessar o Agendanov", que abre o site dele, onde a assinatura é feita. Os outros cards têm o link "Pedir algo parecido", que abre o WhatsApp. Todos têm um print de computador e um de celular. O código também aceita prints do painel, em abas "Site | Painel", mas hoje nenhum projeto usa: os campos `painel` estão vazios.
 
 ## 5. JavaScript
 

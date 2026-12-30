@@ -10,7 +10,7 @@
 //   nome       nome que aparece embaixo do título (ex.: "Academia Modelo" ou "Agendanov")
 //   frase      o benefício em uma ou duas frases curtas
 //   etiquetas  3 ou 4 funções principais
-//   convite    o texto do link do card, que abre o WhatsApp: "Pedir algo parecido" (no Agendanov, "Usar no meu negócio")
+//   convite    (opcional) o texto do link do card, que abre o WhatsApp: "Pedir algo parecido"; sem convite, o card não tem esse link
 //   mensagem   o texto que já aparece escrito no WhatsApp quando o visitante clica no convite
 //   url        (opcional) endereço do sistema publicado; sem url, o card não tem o botão de acesso
 //   acesso     (opcional) texto do botão que abre a url; padrão "Ver site"
@@ -31,9 +31,7 @@ export const PROJETOS = [
     url: "https://agendanov.com.br/",
     frase: "Para quem trabalha com hora marcada: barbearia, salão, manicure e lash. Seu cliente agenda sozinho e a confirmação chega no seu WhatsApp.",
     etiquetas: ["Agendamento online", "Confirmação no WhatsApp", "Sem horário duplicado", "Painel simples"],
-    acesso: "Acessar o Agendanov",
-    convite: "Usar no meu negócio", // é um produto pronto para usar, não um modelo para encomendar
-    mensagem: "Olá, Jhemison! Vi o Agendanov no seu portfólio e quero usar no meu negócio. Podemos conversar?",
+    acesso: "Acessar o Agendanov", // produto pronto: a assinatura é feita no próprio site, então o card não tem link do WhatsApp
     prints: prints("agendanov-site"), // fotos de agendanov.com.br
     painel: [], // o painel pede login e ainda não tem prints próprios para mostrar
   },

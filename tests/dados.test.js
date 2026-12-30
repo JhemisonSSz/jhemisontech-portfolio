@@ -63,8 +63,8 @@ test("Agendanov é produto próprio: rótulo 'Sistema no ar' e link para o siste
   assert.equal(agendanov.rotulo, "Sistema no ar");
   assert.equal(agendanov.url, "https://agendanov.com.br/");
   assert.equal(agendanov.acesso, "Acessar o Agendanov");
-  assert.equal(agendanov.convite, "Usar no meu negócio");
-  assert.equal(agendanov.mensagem, "Olá, Jhemison! Vi o Agendanov no seu portfólio e quero usar no meu negócio. Podemos conversar?");
+  assert.equal(agendanov.convite, undefined, "a assinatura é no próprio site: sem link do WhatsApp");
+  assert.equal(agendanov.mensagem, undefined);
 });
 
 test("os outros cards são protótipos: sem rótulo próprio e sem link para sistemas publicados", () => {
@@ -76,8 +76,8 @@ test("os outros cards são protótipos: sem rótulo próprio e sem link para sis
 
 test("todo projeto tem os campos e 3 a 4 etiquetas", () => {
   for (const p of PROJETOS) {
-    for (const campo of ["id", "titulo", "nome", "frase", "convite", "mensagem"]) assert.ok(typeof p[campo] === "string" && p[campo], `${p.id}: ${campo}`);
-    if (p.id !== "agendanov") assert.equal(p.convite, "Pedir algo parecido", p.id);
+    for (const campo of ["id", "titulo", "nome", "frase", ...(p.url ? ["acesso"] : ["convite", "mensagem"])]) assert.ok(typeof p[campo] === "string" && p[campo], `${p.id}: ${campo}`);
+    if (!p.url) assert.equal(p.convite, "Pedir algo parecido", p.id);
     assert.ok(p.etiquetas.length >= 3 && p.etiquetas.length <= 4, `${p.id}: etiquetas`);
   }
 });

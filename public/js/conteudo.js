@@ -44,7 +44,7 @@ const imagensPainel = (p) => p.painel.map((arq, i) =>
 const linksCard = (p) => [
   p.url && `<a class="ver-site" href="${esc(p.url)}" ${ZAP}>${esc(p.acesso || "Ver site")}</a>`,
   p.painel.length && `<a class="pedir-painel" href="${esc(linkWhatsApp(mensagemPainel(p)))}" ${ZAP} hidden>Pedir acesso ao painel</a>`,
-  `<a class="zap-projeto" href="${esc(linkWhatsApp(mensagemConvite(p)))}" ${ZAP} aria-label="${esc(`${p.convite}: ${p.titulo}`)}">${esc(p.convite)}</a>`,
+  p.convite && `<a class="zap-projeto" href="${esc(linkWhatsApp(mensagemConvite(p)))}" ${ZAP} aria-label="${esc(`${p.convite}: ${p.titulo}`)}">${esc(p.convite)}</a>`,
 ].filter(Boolean).join("\n          ");
 
 export function card(p) {
