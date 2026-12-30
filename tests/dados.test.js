@@ -42,7 +42,7 @@ test("seis projetos na ordem (Agendanov, sites, sistemas, lojas), com nome gené
   assert.deepEqual(barbearia.etiquetas, ["Agenda online", "Clube de assinatura", "PDV", "Relatórios"]);
 
   assert.equal(agendanov.titulo, "Agendamento Online para Qualquer Negócio");
-  assert.equal(agendanov.frase, "Seu cliente marca o horário sozinho e a confirmação chega no seu WhatsApp. Serve para barbearia, salão, manicure, lash e clínica.");
+  assert.equal(agendanov.frase, "Para quem trabalha com hora marcada: barbearia, salão, manicure e lash. Seu cliente agenda sozinho e a confirmação chega no seu WhatsApp.");
   assert.deepEqual(agendanov.etiquetas, ["Agendamento online", "Confirmação no WhatsApp", "Sem horário duplicado", "Painel simples"]);
 
   assert.equal(volt.titulo, "Sistema para Academias");
@@ -61,8 +61,10 @@ test("seis projetos na ordem (Agendanov, sites, sistemas, lojas), com nome gené
 test("Agendanov é produto próprio: rótulo 'Sistema no ar' e link para o sistema no ar", () => {
   const agendanov = PROJETOS.find((p) => p.id === "agendanov");
   assert.equal(agendanov.rotulo, "Sistema no ar");
-  assert.equal(agendanov.url, "https://agendanov.web.app/");
-  assert.equal(agendanov.mensagem, "Olá, Jhemison! Vi o Agendanov no seu portfólio e tenho interesse em um agendamento online para o meu negócio. Podemos conversar?");
+  assert.equal(agendanov.url, "https://agendanov.com.br/");
+  assert.equal(agendanov.acesso, "Acessar o Agendanov");
+  assert.equal(agendanov.convite, "Usar no meu negócio");
+  assert.equal(agendanov.mensagem, "Olá, Jhemison! Vi o Agendanov no seu portfólio e quero usar no meu negócio. Podemos conversar?");
 });
 
 test("os outros cards são protótipos: sem rótulo próprio e sem link para sistemas publicados", () => {
@@ -75,7 +77,7 @@ test("os outros cards são protótipos: sem rótulo próprio e sem link para sis
 test("todo projeto tem os campos e 3 a 4 etiquetas", () => {
   for (const p of PROJETOS) {
     for (const campo of ["id", "titulo", "nome", "frase", "convite", "mensagem"]) assert.ok(typeof p[campo] === "string" && p[campo], `${p.id}: ${campo}`);
-    assert.equal(p.convite, "Pedir algo parecido", p.id);
+    if (p.id !== "agendanov") assert.equal(p.convite, "Pedir algo parecido", p.id);
     assert.ok(p.etiquetas.length >= 3 && p.etiquetas.length <= 4, `${p.id}: etiquetas`);
   }
 });

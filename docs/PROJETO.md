@@ -100,14 +100,14 @@ A página não mostra preços, por decisão de projeto: cada botão abre o Whats
 
 | `id` | Título | Nome | Tipo | Link |
 |---|---|---|---|---|
-| `agendanov` | Agendamento Online para Qualquer Negócio | Agendanov | Sistema no ar | https://agendanov.web.app/ |
+| `agendanov` | Agendamento Online para Qualquer Negócio | Agendanov | Sistema no ar | https://agendanov.com.br/ |
 | `serena` | Site para Clínicas Odontológicas | Clínica Modelo | Protótipo | não |
 | `espetaria` | Cardápio Digital com Pedido pelo WhatsApp | Restaurante Modelo | Protótipo | não |
 | `barbearia` | Sistema para Barbearias e Salões | Barbearia Modelo | Protótipo | não |
 | `volt` | Sistema para Academias | Academia Modelo | Protótipo | não |
 | `loja` | Loja Virtual com PDV e Estoque | Loja Modelo | Protótipo | não |
 
-Todo card tem o link "Pedir algo parecido", que abre o WhatsApp, um print de computador e um de celular. O código também aceita prints do painel, em abas "Site | Painel", mas hoje nenhum projeto usa: os campos `painel` estão vazios.
+O Agendanov é um produto pronto para o dono do negócio usar: o card tem o botão "Acessar o Agendanov" (abre o sistema) e o link "Usar no meu negócio" (WhatsApp). Os outros cards têm o link "Pedir algo parecido", que abre o WhatsApp. Todos têm um print de computador e um de celular. O código também aceita prints do painel, em abas "Site | Painel", mas hoje nenhum projeto usa: os campos `painel` estão vazios.
 
 ## 5. JavaScript
 

@@ -10,9 +10,10 @@
 //   nome       nome que aparece embaixo do título (ex.: "Academia Modelo" ou "Agendanov")
 //   frase      o benefício em uma ou duas frases curtas
 //   etiquetas  3 ou 4 funções principais
-//   convite    o texto do link do card, que abre o WhatsApp: "Pedir algo parecido"
+//   convite    o texto do link do card, que abre o WhatsApp: "Pedir algo parecido" (no Agendanov, "Usar no meu negócio")
 //   mensagem   o texto que já aparece escrito no WhatsApp quando o visitante clica no convite
-//   url        (opcional) endereço do sistema publicado; sem url, o card não tem o botão "Ver site"
+//   url        (opcional) endereço do sistema publicado; sem url, o card não tem o botão de acesso
+//   acesso     (opcional) texto do botão que abre a url; padrão "Ver site"
 //   prints     print do protótipo no computador (pc) e no celular (cel), dentro de public/
 //   painel     prints de DENTRO do painel administrativo (opcional), em img/prints/painel/.
 //              Se tiver algum, o card ganha as abas "Site | Painel"; com 2 ou mais, aparecem bolinhas.
@@ -27,12 +28,13 @@ export const PROJETOS = [
     titulo: "Agendamento Online para Qualquer Negócio",
     rotulo: "Sistema no ar", // produto próprio (SaaS de agendamento), não é protótipo
     nome: "Agendanov",
-    url: "https://agendanov.web.app/",
-    frase: "Seu cliente marca o horário sozinho e a confirmação chega no seu WhatsApp. Serve para barbearia, salão, manicure, lash e clínica.",
+    url: "https://agendanov.com.br/",
+    frase: "Para quem trabalha com hora marcada: barbearia, salão, manicure e lash. Seu cliente agenda sozinho e a confirmação chega no seu WhatsApp.",
     etiquetas: ["Agendamento online", "Confirmação no WhatsApp", "Sem horário duplicado", "Painel simples"],
-    convite: "Pedir algo parecido",
-    mensagem: "Olá, Jhemison! Vi o Agendanov no seu portfólio e tenho interesse em um agendamento online para o meu negócio. Podemos conversar?",
-    prints: prints("agendanov"),
+    acesso: "Acessar o Agendanov",
+    convite: "Usar no meu negócio", // é um produto pronto para usar, não um modelo para encomendar
+    mensagem: "Olá, Jhemison! Vi o Agendanov no seu portfólio e quero usar no meu negócio. Podemos conversar?",
+    prints: prints("agendanov-site"), // fotos de agendanov.com.br
     painel: [], // o painel pede login e ainda não tem prints próprios para mostrar
   },
   {

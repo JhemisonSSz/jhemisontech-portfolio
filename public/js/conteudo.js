@@ -40,9 +40,9 @@ const abasPainel = (p) => !p.painel.length ? "" : `
 const imagensPainel = (p) => p.painel.map((arq, i) =>
   `<img src="${esc(arq)}" alt="Print do painel ${esc(p.nome)} ${i + 1}" loading="lazy" hidden data-painel="${i}">`).join("");
 
-// "Ver site" só para quem tem endereço publicado; "Pedir acesso ao painel" só para quem tem prints do painel
+// Botão de acesso ("Ver site" ou o texto de p.acesso) só para quem tem endereço publicado; "Pedir acesso ao painel" só para quem tem prints do painel
 const linksCard = (p) => [
-  p.url && `<a class="ver-site" href="${esc(p.url)}" ${ZAP}>Ver site</a>`,
+  p.url && `<a class="ver-site" href="${esc(p.url)}" ${ZAP}>${esc(p.acesso || "Ver site")}</a>`,
   p.painel.length && `<a class="pedir-painel" href="${esc(linkWhatsApp(mensagemPainel(p)))}" ${ZAP} hidden>Pedir acesso ao painel</a>`,
   `<a class="zap-projeto" href="${esc(linkWhatsApp(mensagemConvite(p)))}" ${ZAP} aria-label="${esc(`${p.convite}: ${p.titulo}`)}">${esc(p.convite)}</a>`,
 ].filter(Boolean).join("\n          ");

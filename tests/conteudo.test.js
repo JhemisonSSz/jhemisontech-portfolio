@@ -76,8 +76,10 @@ test("projetos: o que está no ar e o que é protótipo aparece no card, sem fal
   assert.equal((html.match(/<article class="projeto"/g) || []).length, PROJETOS.length);
   assert.equal((html.match(/class="status status-no-ar">Sistema no ar</g) || []).length, 1);
   assert.equal((html.match(/class="status">Protótipo</g) || []).length, PROJETOS.length - 1);
-  assert.equal((p.match(/Pedir algo parecido/g) || []).length, PROJETOS.length);
+  assert.equal((p.match(/Pedir algo parecido/g) || []).length, PROJETOS.length - 1);
   assert.equal((html.match(/class="ver-site"/g) || []).length, 1);
+  assert.match(html, /class="ver-site"[^>]*>Acessar o Agendanov</);
+  assert.match(html, />Usar no meu negócio</);
   assert.ok(!/acesso ao painel|Abra e teste|funcionando de verdade/i.test(texto));
   assert.ok(!html.includes("pedir-painel"));
 });
